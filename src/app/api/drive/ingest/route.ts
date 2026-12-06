@@ -153,11 +153,18 @@ async function handlePost(request: NextRequest, timer: PhaseTimer): Promise<Next
         );
       }
       timer.lap("hosted-head");
-      buffer = await getFileBuffer(
-        { kind: "hosted", provider: DEFAULT_STORAGE_PROVIDER, key: storageKey },
-        tenantId
-      );
-      timer.lap("download");
+      // With no AI reading the file, only a PDF's page-rotation fix needs the
+      // bytes. Anything else is already where it belongs; fetching it back
+      // from storage just made the upload wait.
+      if (!aiIngest && mimeType !== "application/pdf") {
+        buffer = Buffer.alloc(0);
+      } else {
+        buffer = await getFileBuffer(
+          { kind: "hosted", provider: DEFAULT_STORAGE_PROVIDER, key: storageKey },
+          tenantId
+        );
+        timer.lap("download");
+      }
       placement = {
         kind: "hosted",
         provider: DEFAULT_STORAGE_PROVIDER,

@@ -18,7 +18,7 @@ export const PLATFORM_FORM_FIELDS = [
   "smtpHost", "smtpPort", "smtpSecurity", "smtpUser", "smtpPassword",
   "emailFrom", "signupContactEmail",
   "agendaEmailDomain", "agendaEmailWebhookSecret",
-  "aiProvider", "aiApiKey", "aiModel", "aiModelLite", "aiModelDecision", "aiGatewayApiKey",
+  "aiProvider", "aiApiKey", "aiGatewayUseOidc", "aiModel", "aiModelLite", "aiModelDecision", "aiGatewayApiKey",
   "gcpProjectId", "gcpLocation",
   "redactionDenyList", "redactionAllowList",
   "ocrEnabled", "documentAiProcessorId", "documentAiLocation",

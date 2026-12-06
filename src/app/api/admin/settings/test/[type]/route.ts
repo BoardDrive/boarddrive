@@ -15,6 +15,7 @@ import { AI_PROVIDER_DEFAULTS } from "@/ee";
 import { drive as driveApi } from "@googleapis/drive";
 import { platformFetch } from "@/lib/google/gaxios-fetch";
 import OpenAI from "openai";
+import { resolveGatewayCredential, type GatewayCredential } from "@/lib/ai-credentials";
 
 function ok(message: string) {
   return NextResponse.json({ ok: true, message });
@@ -335,11 +336,15 @@ const GATEWAY_OPTIONS: object = {
  */
 async function callModel(
   model: string,
-  apiKey: string | null,
+  cred: GatewayCredential | null,
 ): Promise<{ ok: boolean; message: string }> {
   try {
-    if (!apiKey) return { ok: false, message: "API key not configured" };
-    const client = new OpenAI({ apiKey, baseURL: "https://ai-gateway.vercel.sh/v1" });
+    if (!cred) return { ok: false, message: "AI isn't set up: no API key, and the Vercel connection isn't switched on" };
+    const client = new OpenAI({
+      apiKey: cred.token,
+      baseURL: "https://ai-gateway.vercel.sh/v1",
+      ...(cred.method === "oidc" ? { defaultHeaders: { "ai-gateway-auth-method": "oidc" } } : {}),
+    });
     const response = await client.chat.completions.create({
       model,
       max_tokens: 10,
@@ -364,8 +369,8 @@ async function callModel(
 }
 
 async function testAI(_tenantId: string | null) {
-  const [apiKey, modelOverride, modelLiteOverride] = await Promise.all([
-    getPlatformSetting("aiApiKey"),
+  const [cred, modelOverride, modelLiteOverride] = await Promise.all([
+    resolveGatewayCredential(),
     getPlatformSetting("aiModel"),
     getPlatformSetting("aiModelLite"),
   ]);
@@ -377,8 +382,8 @@ async function testAI(_tenantId: string | null) {
   const modelLite = modelLiteOverride || defaults.modelLite;
 
   const [mainResult, liteResult] = await Promise.all([
-    callModel(model, apiKey),
-    callModel(modelLite, apiKey),
+    callModel(model, cred),
+    callModel(modelLite, cred),
   ]);
 
   const allOk = mainResult.ok && liteResult.ok;

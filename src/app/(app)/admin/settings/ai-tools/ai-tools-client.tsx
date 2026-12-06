@@ -66,9 +66,15 @@ const EMAIL_DESC =
 
 export default function AIToolsClient({
   initialSettings,
+  aiAvailable: initialAiAvailable = null,
 }: {
   /** Server-rendered snapshot, or null when this render could not produce one. */
   initialSettings: Record<string, string> | null;
+  /**
+   * Whether the deployment has any AI credential (src/lib/ai-credentials.ts).
+   * Null = not known yet; the settings modal has no server render, so it asks.
+   */
+  aiAvailable?: boolean | null;
 }) {
   const pathname = usePathname();
   const { role, plan, tenantSlug } = useRole();
@@ -91,6 +97,24 @@ export default function AIToolsClient({
   // AI toggle on this page is subordinate to it.
   const [aiEnabled, setAiEnabled] = useState(seed.aiEnabled);
   const [confirmAiOff, setConfirmAiOff] = useState(false);
+  // Without a credential the district's switch decides nothing: AI is off on
+  // the server whatever it says. Show that instead of a switch reading "On".
+  const [aiAvailable, setAiAvailable] = useState<boolean | null>(initialAiAvailable);
+  useEffect(() => {
+    if (initialAiAvailable !== null) return;
+    let cancelled = false;
+    fetch(`${prefix}/api/admin/ai-status`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: { available?: boolean } | null) => {
+        if (!cancelled && typeof body?.available === "boolean") setAiAvailable(body.available);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [initialAiAvailable, prefix]);
+  const aiNotSetUp = aiAvailable === false;
+  const showTools = aiEnabled && !aiNotSetUp;
   const [attachmentAiConsentMode, setAttachmentAiConsentMode] =
     useState<"ask" | "always" | "never">(seed.attachmentAiConsentMode);
 
@@ -519,6 +543,27 @@ export default function AIToolsClient({
             setConfirmAiOff(false);
           }}
         />
+        {aiNotSetUp ? (
+          <div className="flex items-start gap-4" data-setting="aiEnabled">
+            <Bot className="size-8 shrink-0" strokeWidth={1.5} style={{ color: "var(--primary-700)" }} aria-hidden="true" />
+            <div className="min-w-0">
+              <span style={{ fontSize: "0.9375rem", color: "var(--text)", fontWeight: 600 }}>
+                AI isn&apos;t set up on this BoardDrive
+              </span>
+              <p className="mt-0.5" style={{ fontSize: "0.8125rem", color: "var(--text-light)" }}>
+                Nothing is sent to an AI provider, and uploads keep their own names. To turn AI on, the
+                person who runs this BoardDrive adds an AI Gateway key, or switches on the Vercel
+                connection, under Platform Settings → Pro → LLM Provider. These switches appear once
+                that is done.
+              </p>
+              {role === "PLATFORM_ADMIN" && (
+                <Link href="/platform/settings/pro" className="mt-2 inline-block" style={{ color: "var(--primary-500)", fontSize: "0.875rem" }}>
+                  Open Platform Settings → Pro
+                </Link>
+              )}
+            </div>
+          </div>
+        ) : (
         <div className="flex items-center gap-4" data-setting="aiEnabled">
           <button
             type="button"
@@ -559,11 +604,12 @@ export default function AIToolsClient({
             </p>
           </div>
         </div>
+        )}
       </FadeIn>
 
       {/* Files and Attachments — what AI may do with an uploaded file, and who
           decides that its contents may be read. */}
-      {aiEnabled && (
+      {showTools && (
         <FadeIn
           delay={0.1}
           data-tour="settings-ai-files"
@@ -707,7 +753,7 @@ export default function AIToolsClient({
         </FadeIn>
       )}
 
-      {aiEnabled &&
+      {showTools &&
         toolCategories.map((category, i) => (
           <FadeIn
             key={category.id}
@@ -794,9 +840,9 @@ export default function AIToolsClient({
       {/* Also on Minutes Tools. The card owns its settings, so having it on both
           pages cannot overwrite one with the other's stale copy. Its review switch
           is left to the Reviews tile above (includeReview={false}). */}
-      {aiEnabled && <AiMinutesCard initialSettings={seedSettings} showAiOffNote={false} includeReview={false} delay={0.3} />}
+      {showTools && <AiMinutesCard initialSettings={seedSettings} showAiOffNote={false} includeReview={false} delay={0.3} />}
 
-      {aiEnabled && (
+      {showTools && (
         <FadeIn
           delay={0.35}
           data-tour="settings-ai-help-email"

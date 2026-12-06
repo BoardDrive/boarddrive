@@ -15,7 +15,7 @@ import { AI_PROVIDER_DEFAULTS } from "@/ee/client";
 import { Loader2 } from "lucide-react";
 
 /* ── Pro-only key groupings ───────────────────────────────────────── */
-const aiKeys = ["aiApiKey", "aiModel", "aiModelLite", "aiModelDecision"];
+const aiKeys = ["aiApiKey", "aiGatewayUseOidc", "aiModel", "aiModelLite", "aiModelDecision"];
 const piiKeys = ["redactionDenyList", "redactionAllowList"];
 const ocrKeys = ["ocrEnabled", "documentAiProcessorId", "documentAiLocation"];
 const serviceKeys = ["boardMinutesUrl"];
@@ -126,6 +126,25 @@ export default function PlatformProSettingsPage() {
             <SecretInput value={val("aiApiKey")} onChange={(v) => setVal("aiApiKey", v)} placeholder="API key" visible={visibleSecrets.has("aiApiKey")} onToggle={() => toggleSecret("aiApiKey")} />
           </Field>
         )}
+        <Field
+          label="Or use this Vercel project's connection"
+          hint="On Vercel, the gateway can accept this project's own sign-in token in place of a key; usage is billed to the Vercel team that owns the project. Ignored while an API key is set. With neither, AI is off for every district on this deployment."
+          env={envOf("aiGatewayUseOidc")}
+        >
+          <button
+            type="button"
+            onClick={() => toggle("aiGatewayUseOidc")}
+            className="relative inline-flex h-6 w-11 items-center rounded-full transition-colors"
+            style={{ background: isOn("aiGatewayUseOidc") ? "var(--primary-900)" : "#9ca3af" }}
+            aria-pressed={isOn("aiGatewayUseOidc")}
+            aria-label="Use this Vercel project's connection for AI"
+          >
+            <span
+              className="inline-block h-4 w-4 rounded-full bg-white transition-transform shadow-sm"
+              style={{ transform: isOn("aiGatewayUseOidc") ? "translateX(24px)" : "translateX(4px)" }}
+            />
+          </button>
+        </Field>
         <Field label="Standard model" hint="Minutes (including placing sections in a recording for segmented minutes), item summaries, podcast scripts, Quality Review, Ask this document, the targeted Legal, Contract, Learning and Board-questions reviews, and the platform review tool." env={envOf("aiModel")}>
           <TextInput value={val("aiModel")} onChange={(v) => setVal("aiModel", v)} placeholder={`Default: ${providerDefaults.model}`} />
         </Field>

@@ -158,15 +158,24 @@ Once Google sign-in or email works, you can switch passwords off by adding
 
 BoardDrive's AI tools (file descriptions, item summaries, Minute Maker and the
 rest) call models through Vercel's AI Gateway, which asks each model vendor not
-to keep or train on what it sends. They are **off** until you choose one of
-these in Vercel (**Settings → Environment Variables**, then **Redeploy**):
+to keep or train on what it sends. They are **off** until the deployment has a
+way in to the gateway. Pick **one**, in BoardDrive as the platform admin under
+**Platform Admin → Settings → Pro → LLM Provider**:
 
-- `AI_GATEWAY_USE_OIDC` = `true`: use your Vercel account's AI Gateway with no
-  key to manage. Usage is billed to the Vercel team that owns the project; new
-  teams get a small free monthly credit, and AI stops when it runs out until you
-  add credit under **AI Gateway** in Vercel.
-- `AI_GATEWAY_API_KEY` = a key from **AI Gateway → API Keys** in Vercel, if you
-  would rather use a key (for example one from another Vercel team).
+- **Use this Vercel project's connection** (switch on, Save): no key to
+  manage. Usage is billed to the Vercel team that owns the project; new teams
+  get a small free monthly credit, and AI stops when it runs out until you add
+  credit under **AI Gateway** in Vercel.
+- **API Key**: paste a key from **AI Gateway → API Keys** in Vercel, if you
+  would rather use a key (for example one from another Vercel team). A key
+  wins over the switch when both are set.
+
+Click **Test AI** on the same card to check it. (The same choices can be made
+as Vercel environment variables instead, `AI_GATEWAY_USE_OIDC=true` or
+`AI_GATEWAY_API_KEY`, followed by a redeploy.) Until one is in place,
+**Settings → AI Tools** in your district says AI isn't set up and shows no
+switches; afterwards the district's own **Artificial intelligence features**
+switch decides whether the district uses it.
 
 Decide this as part of the privacy review below: once AI is on, uploaded files
 are read to describe and name them unless you change that in **Settings → AI
