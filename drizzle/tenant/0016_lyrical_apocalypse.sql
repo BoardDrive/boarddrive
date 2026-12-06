@@ -1,0 +1,2 @@
+ALTER TABLE "policy_documents" ADD COLUMN "is_teacher_contract" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "policy_documents_one_teacher_contract" ON "policy_documents" USING btree ("is_teacher_contract") WHERE "policy_documents"."is_teacher_contract" = true;

@@ -1,0 +1,30 @@
+{
+  "type": "email.received",
+  "data": {
+    "message_id": "<CAF+abc123@mail.gmail.com>",
+    "from": "\"Rivera, Dan\" <supt@lincolnhs.example>",
+    "to": [
+      "agenda+lhs.0123456789abcdef0123456789abcdef@in.boarddrive.example",
+      "clerk@lincolnhs.example"
+    ],
+    "subject": "Add student achievement data to Discussion",
+    "text": "Add student achievement data to Discussion. Dr. Smith will present.\n\nThanks,\nDan\n\nOn Sun, Sep 28, 2026 at 8:00 PM Board Clerk <clerk@lincolnhs.example> wrote:\n> Anything for the next meeting?\n",
+    "headers": [
+      {
+        "name": "authentication-results",
+        "value": "mx.cloudflare.net; dkim=pass header.d=lincolnhs.example; spf=pass smtp.mailfrom=lincolnhs.example; dmarc=pass header.from=lincolnhs.example"
+      },
+      {
+        "name": "return-path",
+        "value": "<supt@lincolnhs.example>"
+      }
+    ],
+    "attachments": [
+      {
+        "filename": "Q3-budget.pdf",
+        "size": 9,
+        "content": "JVBERi0xLjQK"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/app/**/{page,layout,route,error,loading,not-found,template,default,global-error,sitemap,robots,icon,apple-icon,opengraph-image,manifest}.{ts,tsx}",
+    "src/lib/auth-types.ts",
+    "scripts/**/*.{ts,js,mjs}"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx,js,jsx}"
+  ],
+  "ignore": [
+    "src/components/ui/**",
+    "src/app/.well-known/**"
+  ],
+  "ignoreDependencies": [
+    "tailwindcss",
+    "tw-animate-css"
+  ]
+}

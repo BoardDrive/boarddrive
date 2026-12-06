@@ -1,0 +1,42 @@
+Return-Path: <supt@lincolnhs.example>
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	by mx.cloudflare.net with ESMTPS id abc123
+	for <agenda+lhs.0123456789abcdef0123456789abcdef@in.boarddrive.example>; Mon, 29 Sep 2026 09:15:02 +0000
+Authentication-Results: mx.cloudflare.net; dkim=pass header.d=lincolnhs.example; spf=pass smtp.mailfrom=lincolnhs.example; dmarc=pass header.from=lincolnhs.example
+Message-ID: <CAF+abc123@mail.gmail.com>
+Date: Mon, 29 Sep 2026 05:14:58 -0400
+From: "Rivera, Dan" <supt@lincolnhs.example>
+To: agenda+lhs.0123456789abcdef0123456789abcdef@in.boarddrive.example
+Cc: Board Clerk <clerk@lincolnhs.example>
+Subject: Add student achievement data to Discussion
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed"
+
+--mixed
+Content-Type: multipart/related; boundary="related"
+
+--related
+Content-Type: text/plain; charset="UTF-8"
+
+Add student achievement data to Discussion. Dr. Smith will present.
+
+Thanks,
+Dan
+
+On Sun, Sep 28, 2026 at 8:00 PM Board Clerk <clerk@lincolnhs.example> wrote:
+> Anything for the next meeting?
+--related
+Content-Type: image/png; name="logo.png"
+Content-Disposition: inline; filename="logo.png"
+Content-ID: <logo@lhs>
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgo=
+--related--
+--mixed
+Content-Type: application/pdf; name="Q3-budget.pdf"
+Content-Disposition: attachment; filename="Q3-budget.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQK
+--mixed--

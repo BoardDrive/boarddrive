@@ -1,0 +1,219 @@
+{
+  "new-meeting": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/new-meeting-858083c057.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/new-meeting-858083c057.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/new-meeting-858083c057.webp",
+    "hash": "858083c057",
+    "seconds": 31
+  },
+  "add-item": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-item-e56d81ed47.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-item-e56d81ed47.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-item-e56d81ed47.webp",
+    "hash": "e56d81ed47",
+    "seconds": 52
+  },
+  "add-section": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-section-91428a873e.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-section-91428a873e.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-section-91428a873e.webp",
+    "hash": "91428a873e",
+    "seconds": 22
+  },
+  "add-user": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-user-ff54914fbb.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-user-ff54914fbb.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/add-user-ff54914fbb.webp",
+    "hash": "ff54914fbb",
+    "seconds": 33
+  },
+  "ai-minute-maker": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-minute-maker-2c538b20b6.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-minute-maker-2c538b20b6.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-minute-maker-2c538b20b6.webp",
+    "hash": "2c538b20b6",
+    "seconds": 52
+  },
+  "attach-file": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/attach-file-792277c967.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/attach-file-792277c967.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/attach-file-792277c967.webp",
+    "hash": "792277c967",
+    "seconds": 36
+  },
+  "board-packet": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/board-packet-46d4b3f2f2.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/board-packet-46d4b3f2f2.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/board-packet-46d4b3f2f2.webp",
+    "hash": "46d4b3f2f2",
+    "seconds": 52
+  },
+  "clone-meeting": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/clone-meeting-8fe2d498c5.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/clone-meeting-8fe2d498c5.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/clone-meeting-8fe2d498c5.webp",
+    "hash": "8fe2d498c5",
+    "seconds": 36
+  },
+  "draft-minutes": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/draft-minutes-17021a208e.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/draft-minutes-17021a208e.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/draft-minutes-17021a208e.webp",
+    "hash": "17021a208e",
+    "seconds": 116
+  },
+  "print-public-agenda": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/print-public-agenda-6fd52c6df5.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/print-public-agenda-6fd52c6df5.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/print-public-agenda-6fd52c6df5.webp",
+    "hash": "6fd52c6df5",
+    "seconds": 33
+  },
+  "publish-meeting": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/publish-meeting-a8d0a15678.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/publish-meeting-a8d0a15678.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/publish-meeting-a8d0a15678.webp",
+    "hash": "a8d0a15678",
+    "seconds": 42
+  },
+  "reorder-sections": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/reorder-sections-f3294e4074.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/reorder-sections-f3294e4074.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/reorder-sections-f3294e4074.webp",
+    "hash": "f3294e4074",
+    "seconds": 34
+  },
+  "section-private": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/section-private-af7185760d.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/section-private-af7185760d.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/section-private-af7185760d.webp",
+    "hash": "af7185760d",
+    "seconds": 25
+  },
+  "item-description": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/item-description-629f5749e8.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/item-description-629f5749e8.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/item-description-629f5749e8.webp",
+    "hash": "629f5749e8",
+    "seconds": 28
+  },
+  "meeting-details": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/meeting-details-30c373e6d2.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/meeting-details-30c373e6d2.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/meeting-details-30c373e6d2.webp",
+    "hash": "30c373e6d2",
+    "seconds": 25
+  },
+  "move-copy-item": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/move-copy-item-3859ad8743.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/move-copy-item-3859ad8743.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/move-copy-item-3859ad8743.webp",
+    "hash": "3859ad8743",
+    "seconds": 61
+  },
+  "consent-agenda": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/consent-agenda-854b5e1405.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/consent-agenda-854b5e1405.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/consent-agenda-854b5e1405.webp",
+    "hash": "854b5e1405",
+    "seconds": 41
+  },
+  "attachment-private": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/attachment-private-73dcffc130.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/attachment-private-73dcffc130.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/attachment-private-73dcffc130.webp",
+    "hash": "73dcffc130",
+    "seconds": 29
+  },
+  "minutes-mode": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/minutes-mode-141fd75684.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/minutes-mode-141fd75684.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/minutes-mode-141fd75684.webp",
+    "hash": "141fd75684",
+    "seconds": 134
+  },
+  "unpublish-meeting": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/unpublish-meeting-1e941f0863.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/unpublish-meeting-1e941f0863.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/unpublish-meeting-1e941f0863.webp",
+    "hash": "1e941f0863",
+    "seconds": 32
+  },
+  "ai-quality-review": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-quality-review-90150afdf0.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-quality-review-90150afdf0.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-quality-review-90150afdf0.webp",
+    "hash": "90150afdf0",
+    "seconds": 42
+  },
+  "upload-approved-minutes": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/upload-approved-minutes-e693a15988.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/upload-approved-minutes-e693a15988.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/upload-approved-minutes-e693a15988.webp",
+    "hash": "e693a15988",
+    "seconds": 48
+  },
+  "change-role": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/change-role-93e2b1e7f8.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/change-role-93e2b1e7f8.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/change-role-93e2b1e7f8.webp",
+    "hash": "93e2b1e7f8",
+    "seconds": 37
+  },
+  "templates": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/templates-53f0156612.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/templates-53f0156612.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/templates-53f0156612.webp",
+    "hash": "53f0156612",
+    "seconds": 51
+  },
+  "meeting-start-to-finish": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/meeting-start-to-finish-4f23b5249d.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/meeting-start-to-finish-4f23b5249d.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/meeting-start-to-finish-4f23b5249d.webp",
+    "hash": "4f23b5249d",
+    "seconds": 351
+  },
+  "ai-summary-maker": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-summary-maker-6daa0164f4.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-summary-maker-6daa0164f4.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-summary-maker-6daa0164f4.webp",
+    "hash": "6daa0164f4",
+    "seconds": 83
+  },
+  "podcast-maker": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/podcast-maker-aec3483d03.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/podcast-maker-aec3483d03.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/podcast-maker-aec3483d03.webp",
+    "hash": "aec3483d03",
+    "seconds": 77
+  },
+  "magic-link": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/magic-link-26d1861056.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/magic-link-26d1861056.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/magic-link-26d1861056.webp",
+    "hash": "26d1861056",
+    "seconds": 60
+  },
+  "roll-call-and-votes": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/roll-call-and-votes-ad5d7216f9.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/roll-call-and-votes-ad5d7216f9.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/roll-call-and-votes-ad5d7216f9.webp",
+    "hash": "ad5d7216f9",
+    "seconds": 73
+  },
+  "notify-board": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/notify-board-05ce858c73.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/notify-board-05ce858c73.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/notify-board-05ce858c73.webp",
+    "hash": "05ce858c73",
+    "seconds": 71
+  },
+  "ai-agent-review-call": {
+    "mp4": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-agent-review-call-6473eb830c.mp4",
+    "vtt": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-agent-review-call-6473eb830c.vtt",
+    "poster": "https://tz53r2ttgf35owot.public.blob.vercel-storage.com/help/ai-agent-review-call-6473eb830c.webp",
+    "hash": "6473eb830c",
+    "seconds": 57
+  }
+}

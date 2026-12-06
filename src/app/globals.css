@@ -1,0 +1,2369 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Class-based dark mode for shadcn components */
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  button, a, [role="button"] {
+    cursor: pointer;
+  }
+}
+
+:root {
+  /* NAV_PRIMARY_WIDTH (src/lib/nav-theme.ts), the width the server renders the
+     nav at. NavBar overwrites it after hydration (rail mode, docked panels);
+     a different default here shifted every page sideways when it did. */
+  --sidebar-width: 232px;
+
+  /* Height of the in-flow banners above the app (preview strip, impersonation
+     bar). AppShell overwrites it per request; it is 0px for essentially every
+     session. Every top-anchored fixed element — sidebar, mobile header, docked
+     panels — adds it to `top` and subtracts it from its height, so the banners
+     push the chrome down instead of being covered by it. See
+     src/lib/banners.ts. */
+  --banner-offset: 0px;
+
+  /* District branding defaults.
+     The real values are written by a <style> tag in AppShell once the tenant's
+     settings have been read. They are declared here too so the boot skeleton —
+     which streams BEFORE any database round trip finishes — has defined values
+     to paint with, and so a page rendered outside a tenant (the platform UI)
+     is never left with an invalid var(). Keep these in sync with the fallbacks
+     in src/app/app-shell.tsx. */
+  --brand-dark: #f1f4f6;
+  --brand-accent: #FFB92A;
+  /* The sidebar colour when light, else its default grey — for chrome that
+     sits against the sidebar (see sidebarTint in src/lib/nav-theme.ts). */
+  --nav-tint: #f1f4f6;
+
+  /* Civic Clarity — soft navy primary */
+  --primary-950: #001030;
+  --primary-900: #1a365d;
+  --primary-800: #20416e;
+  --primary-700: #2d4a7a;
+  --primary-600: #3d5f99;
+  --primary-500: #5478b8;
+  --primary-400: #7b9fd4;
+  --primary-300: #a8c2e8;
+  --primary-200: #d0dff5;
+  --primary-100: #e8f0fb;
+  --primary-50: #f4f7fd;
+
+  /* Secondary green (ready/published state) */
+  --accent-600: #0a6c44;
+  --accent-500: #0d8050;
+  --accent-400: #35a875;
+  --accent-300: #68c99e;
+  --accent-200: #a4e4c5;
+  --accent-100: #d1f5e4;
+  --accent-50: #ecfdf5;
+
+  /* Surface hierarchy — tonal layering, no borders */
+  --surface: #f7fafc;
+  --surface-container-low: #f1f4f6;
+  --surface-container-lowest: #ffffff;
+  --surface-container-highest: #e0e3e5;
+  --surface-warm: #edf0f2;
+  --card: #ffffff;
+  --border: #c4c7ca;
+  --border-light: #d8dadd;
+  /* Form-control boundary color. Darker than --border so an input's edge
+     clears the WCAG 1.4.11 (non-text contrast) 3:1 minimum against both its
+     own fill (--surface) and the white card behind it — with margin. #767676
+     is ~4.5:1 on white; the previous #8b8e91 sat at ~3.1:1, right on the
+     threshold, which scanners wouldn't credit. --border stays the subtle
+     card divider it was tuned for. */
+  --border-strong: #767676;
+
+  /* Text */
+  --text: #181c1e;
+  /* Long-form reading copy in the agenda viewer. Matches the immersive mock's
+     --m-ink2 (#4b515a): a neutral mid-ink rather than --text (near-black,
+     slightly green) or --text-muted (blue-grey, reserved for secondary UI).
+     Body prose at full ink reads heavy over a long agenda; this keeps the
+     burgundy and navy accents the only colour on the page. ~8.2:1 on white. */
+  --text-reading: #4b515a;
+  --text-secondary: #1e2d3d;
+  --text-muted: #3d4f61;
+  --text-light: #5c6f82;
+
+  /* Status */
+  --success: #0a6c44;
+  /* Bar under a published meeting tile while the public embargo still holds.
+     Same green as the Published status pill (--success) so the two read as one. */
+  --embargo-bar: var(--success);
+  --success-bg: #d1f5e4;
+  --warning: #92400e;
+  --warning-bg: #fef3c7;
+  --info: #1a365d;
+  --info-bg: #d0dff5;
+  --danger: #73000b;
+  --danger-bg: #fde8e8;
+
+  /* Private content (board confidential) — civic burgundy, distinct from --danger */
+  --private: #9f1239;
+  --private-bg: #f3e8eb;
+  /* Soft wash for the Private Content card and board-only rows */
+  --private-bg-soft: #f7f1f3;
+  /* Border for a board-only file tile in the "Notes" agenda style */
+  --notes-private-border: #ecd6dd;
+
+  /* "Notes" agenda style (viewer-font.ts): red labels over a pale blue
+     highlighter on the recommended action. #c2362f is ~5.4:1 on white. */
+  --notes-accent: #c2362f;
+  --notes-mark: #ddebfa;
+  /* Notes + Minutes Mode: the item being minuted — a fill on its minutes tile,
+     an outline round it on the agenda. #4aa874 is ~2.9:1 on white. */
+  --notes-active-bg: #e3f4e9;
+  --notes-active-border: #4aa874;
+
+  /* Ambient shadows — navy-tinted, never pure black */
+  --shadow-sm: 0 1px 2px rgba(0, 32, 69, 0.04), 0 1px 3px rgba(0, 32, 69, 0.06);
+  --shadow-md: 0 2px 4px rgba(0, 32, 69, 0.04), 0 4px 12px rgba(0, 32, 69, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 32, 69, 0.07), 0 2px 8px rgba(0, 32, 69, 0.04);
+
+  /* Fonts */
+  --font-display: var(--font-manrope);
+  --font-body: var(--font-inter);
+
+  /* Shadcn semantic tokens — raw HSL values, consumed via hsl(var(--shad-*)).
+     Named with --shad- prefix to avoid collision with the hex vars above. */
+  --shad-background: 204 45% 98%;
+  --shad-foreground: 0 0% 5%;
+  --shad-card: 0 0% 100%;
+  --shad-card-fg: 0 0% 5%;
+  --shad-popover: 0 0% 100%;
+  --shad-popover-fg: 0 0% 5%;
+  --shad-primary: 212 100% 14%;
+  --shad-primary-fg: 204 45% 98%;
+  --shad-secondary: 217 46% 36%;
+  --shad-secondary-fg: 0 0% 100%;
+  --shad-muted: 204 22% 96%;
+  --shad-muted-fg: 0 0% 30%;
+  --shad-accent: 147 84% 37%;
+  --shad-accent-fg: 0 0% 100%;
+  --shad-destructive: 343 80% 35%;
+  --shad-destructive-fg: 0 0% 100%;
+  --shad-border: 0 0% 80%;
+  --shad-input: 0 0% 78%;
+  --shad-ring: 212 100% 14%;
+  --shad-chart-1: 177 84% 32%;
+  --shad-chart-2: 357 78% 49%;
+  --shad-chart-3: 27 84% 32%;
+  --shad-chart-4: 147 84% 32%;
+  --shad-chart-5: 207 84% 32%;
+  --shad-radius: 0.625rem;
+}
+
+.dark {
+  --shad-background: 0 0% 7%;
+  --shad-foreground: 0 0% 95%;
+  --shad-card: 0 0% 13%;
+  --shad-card-fg: 0 0% 95%;
+  --shad-popover: 0 0% 13%;
+  --shad-popover-fg: 0 0% 95%;
+  --shad-primary: 212 65% 65%;
+  --shad-primary-fg: 0 0% 5%;
+  --shad-secondary: 217 35% 32%;
+  --shad-secondary-fg: 0 0% 95%;
+  --shad-muted: 0 0% 18%;
+  --shad-muted-fg: 0 0% 65%;
+  --shad-accent: 147 60% 42%;
+  --shad-accent-fg: 0 0% 100%;
+  --shad-destructive: 343 75% 55%;
+  --shad-destructive-fg: 0 0% 100%;
+  --shad-border: 0 0% 22%;
+  --shad-input: 0 0% 22%;
+  --shad-ring: 212 65% 65%;
+  --shad-chart-1: 177 84% 42%;
+  --shad-chart-2: 357 78% 59%;
+  --shad-chart-3: 27 84% 42%;
+  --shad-chart-4: 147 84% 42%;
+  --shad-chart-5: 207 84% 42%;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-display: var(--font-manrope);
+
+  /* Legacy brand palette bridged to Tailwind utilities (bg-primary-900,
+     text-text-muted, bg-surface-low, …) so components can use classes
+     instead of inline style={{}} to reach the hex vars above. */
+  --color-primary-950: var(--primary-950);
+  --color-primary-900: var(--primary-900);
+  --color-primary-800: var(--primary-800);
+  --color-primary-700: var(--primary-700);
+  --color-primary-600: var(--primary-600);
+  --color-primary-500: var(--primary-500);
+  --color-primary-400: var(--primary-400);
+  --color-primary-300: var(--primary-300);
+  --color-primary-200: var(--primary-200);
+  --color-primary-100: var(--primary-100);
+  --color-primary-50: var(--primary-50);
+  --color-accent-600: var(--accent-600);
+  --color-accent-500: var(--accent-500);
+  --color-accent-400: var(--accent-400);
+  --color-accent-300: var(--accent-300);
+  --color-accent-200: var(--accent-200);
+  --color-accent-100: var(--accent-100);
+  --color-accent-50: var(--accent-50);
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-container-low);
+  --color-surface-lowest: var(--surface-container-lowest);
+  --color-surface-highest: var(--surface-container-highest);
+  --color-surface-warm: var(--surface-warm);
+  --color-border-light: var(--border-light);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-light: var(--text-light);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-private: var(--private);
+  --color-private-bg: var(--private-bg);
+
+  /* Shadcn color utilities: bg-primary, text-muted-foreground, etc. */
+  --color-background: hsl(var(--shad-background));
+  --color-foreground: hsl(var(--shad-foreground));
+  --color-card: hsl(var(--shad-card));
+  --color-card-foreground: hsl(var(--shad-card-fg));
+  --color-popover: hsl(var(--shad-popover));
+  --color-popover-foreground: hsl(var(--shad-popover-fg));
+  --color-primary: hsl(var(--shad-primary));
+  --color-primary-foreground: hsl(var(--shad-primary-fg));
+  --color-secondary: hsl(var(--shad-secondary));
+  --color-secondary-foreground: hsl(var(--shad-secondary-fg));
+  --color-muted: hsl(var(--shad-muted));
+  --color-muted-foreground: hsl(var(--shad-muted-fg));
+  --color-accent: hsl(var(--shad-accent));
+  --color-accent-foreground: hsl(var(--shad-accent-fg));
+  --color-destructive: hsl(var(--shad-destructive));
+  --color-destructive-foreground: hsl(var(--shad-destructive-fg));
+  --color-border: hsl(var(--shad-border));
+  --color-input: hsl(var(--shad-input));
+  --color-ring: hsl(var(--shad-ring));
+  --color-chart-1: hsl(var(--shad-chart-1));
+  --color-chart-2: hsl(var(--shad-chart-2));
+  --color-chart-3: hsl(var(--shad-chart-3));
+  --color-chart-4: hsl(var(--shad-chart-4));
+  --color-chart-5: hsl(var(--shad-chart-5));
+
+  /* Radius scale for shadcn components */
+  --radius-sm: calc(var(--shad-radius) - 4px);
+  --radius-md: calc(var(--shad-radius) - 2px);
+  --radius-lg: var(--shad-radius);
+  --radius-xl: calc(var(--shad-radius) + 4px);
+}
+
+/* Reserve scrollbar width so centered columns (e.g. edit agenda) do not shift
+   when a page crosses the scroll threshold. Pair with the body rule below:
+   react-remove-scroll still adds margin-right when a Dialog opens; gutter
+   already holds that space, so zero the extra compensation. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Default elements to the body size (16px) unless a font-size is set
+   explicitly. In @layer base so Tailwind text-* utilities and component
+   classes can override — an unlayered rule here would silently defeat
+   every font-size utility in the app. */
+@layer base {
+  * {
+    font-size: inherit;
+  }
+
+  input, select, textarea, button {
+    font-size: 1rem;
+  }
+}
+
+/* Unlayered — beats all @layer rules (including Tailwind base/utilities).
+   Use this class when inline styles or Tailwind utilities cause border conflicts
+   with transition-all or Tailwind's box-shadow composition system. */
+.bd-border {
+  border: 1px solid var(--border);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-light);
+  opacity: 1;
+}
+
+/* Custom scrollbar */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: var(--border) var(--surface);
+}
+
+::-webkit-scrollbar {
+  width: 18px;
+  height: 18px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9px;
+  border: 3px solid var(--surface);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Force an always-visible, high-contrast scrollbar inside the Drive setup
+   wizard. Firefox limits us to scrollbar-width: auto/thin (no custom px),
+   so visibility comes from a darker thumb color rather than extra width.
+   Webkit browsers get an explicit 16px thumb to match. */
+.drive-wizard-scroll {
+  overflow-y: scroll !important;
+  scrollbar-width: auto;
+  scrollbar-color: var(--primary-700) var(--surface);
+  scrollbar-gutter: stable;
+}
+.drive-wizard-scroll::-webkit-scrollbar {
+  width: 16px;
+  -webkit-appearance: none;
+}
+.drive-wizard-scroll::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+.drive-wizard-scroll::-webkit-scrollbar-thumb {
+  background: var(--primary-700);
+  border-radius: 8px;
+  border: 3px solid var(--surface);
+}
+.drive-wizard-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-900);
+}
+
+/* Always-visible scrollbar inside the Board Packet print-options modal so
+   users can see the file list is scrollable without hovering. Mirrors
+   .drive-wizard-scroll. */
+.packet-scroll {
+  overflow-y: scroll !important;
+  scrollbar-width: auto;
+  scrollbar-color: var(--primary-700) var(--surface);
+  scrollbar-gutter: stable;
+}
+.packet-scroll::-webkit-scrollbar {
+  width: 14px;
+  -webkit-appearance: none;
+}
+.packet-scroll::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+.packet-scroll::-webkit-scrollbar-thumb {
+  background: var(--primary-700);
+  border-radius: 7px;
+  border: 3px solid var(--surface);
+}
+.packet-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-900);
+}
+
+/* Motion field (minutes editor, Minutes Mode): the label rides in a tinted
+   chip inside the field, so the border belongs to the wrapper and lights up on
+   focus-within rather than on the textarea's own focus. Same always-blue
+   scrollbar as .motion-textarea below. */
+.motion-field {
+  border: 1px solid var(--border-light);
+  background: var(--card);
+  transition: border-color 150ms ease;
+}
+.motion-field:focus-within {
+  border-color: var(--primary-700);
+}
+/* Attached variant (MinutesModePanel): no border/rounding of its own — the
+   field stacks directly under a sibling field inside one shared card, with
+   just a top divider standing in for the gap. Focus is a background tint
+   instead of a border colour change, since there's no border to recolor. */
+.motion-field-attached {
+  border-top: 1px solid var(--border-light);
+  background: var(--card);
+  transition: background-color 150ms ease;
+}
+.motion-field-attached:focus-within {
+  background: var(--surface-warm);
+}
+/* Same idea for RichTextEditor's attached headerLabel branch (the Notes
+   field in MinutesModePanel) — its writing area (transparent background,
+   see rich-text-editor.tsx) tints on focus-within exactly as the motion
+   field's does, so the two fields in a combined card behave alike. */
+.richtext-field-attached {
+  background: var(--card);
+  transition: background-color 150ms ease;
+}
+.richtext-field-attached:focus-within {
+  background: var(--surface-warm);
+}
+.motion-field textarea,
+.motion-field-attached textarea {
+  background: transparent;
+  color: var(--text);
+  border: none;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-700) var(--surface);
+}
+.motion-field textarea::-webkit-scrollbar,
+.motion-field-attached textarea::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.motion-field textarea::-webkit-scrollbar-track,
+.motion-field-attached textarea::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+.motion-field textarea::-webkit-scrollbar-thumb,
+.motion-field-attached textarea::-webkit-scrollbar-thumb {
+  background: var(--primary-700);
+  border-radius: 5px;
+  border: 2px solid var(--surface);
+}
+.motion-field:hover textarea::-webkit-scrollbar-thumb,
+.motion-field-attached:hover textarea::-webkit-scrollbar-thumb {
+  background: var(--primary-900);
+}
+
+/* Motion textarea (AI Notes Review modal): outlined field with an always-blue
+   scrollbar. Hovering or focusing anywhere on the field — not just the
+   scrollbar — strengthens the outline. */
+.motion-textarea {
+  border: 1px solid var(--border-light);
+  background: var(--card);
+  color: var(--text);
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-700) var(--surface);
+  transition: border-color 150ms ease;
+  outline: none;
+}
+.motion-textarea:focus {
+  border-color: var(--primary-700);
+}
+.motion-textarea::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.motion-textarea::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+.motion-textarea::-webkit-scrollbar-thumb {
+  background: var(--primary-700);
+  border-radius: 5px;
+  border: 2px solid var(--surface);
+}
+.motion-textarea:hover::-webkit-scrollbar-thumb {
+  background: var(--primary-900);
+}
+
+/* Reusable always-blue scrollbar (for capped-height content panels). Hover
+   deepens the thumb to --primary-900; otherwise the resting color stays brand-blue
+   so the scrollbar reads as "intended" rather than default gray. */
+.bd-blue-scroll {
+  scrollbar-width: auto;
+  scrollbar-color: var(--primary-900) var(--surface);
+}
+.bd-blue-scroll::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+.bd-blue-scroll::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+.bd-blue-scroll::-webkit-scrollbar-thumb {
+  background: var(--primary-900);
+  border-radius: 7px;
+  border: 3px solid var(--surface);
+}
+
+/* A narrow bright band (60% of the box wide) sweeps fully across and exits,
+   so the motion is continuous and obvious rather than a brief flicker. */
+@keyframes shimmer {
+  0% { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+
+/* Reduced-motion fallback: a gentle opacity pulse. Opacity fades are
+   vestibular-safe (unlike sliding motion), so loading still reads as active. */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Skeleton placeholders: a light sheen sweeps across a flat grey base so the
+   loading state reads as "actively fetching" rather than a broken/static page.
+   The grey base is dark enough to clearly distinguish bars from the white tile. */
+.skeleton-shimmer {
+  /* Solid translucent navy-grey (no color-mix — keep this concrete so it always
+     paints on the white tiles). A white band sweeps across for the shine. */
+  background-color: rgba(0, 32, 69, 0.16);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.85),
+    transparent
+  );
+  background-size: 60% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-shimmer--on-dark {
+  background-color: rgba(255, 255, 255, 0.2);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  background-size: 60% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .skeleton-shimmer--on-dark {
+    background-image: none;
+    animation: skeleton-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+/* Vestigial: the emerald underline this class drew was removed, but the
+   inline-block box it establishes is still load-bearing for heading layout,
+   so the class stays applied at ~14 call sites. */
+.heading-accent {
+  position: relative;
+  display: inline-block;
+}
+
+/* Focus styles — in @layer base so component-level focus rings
+   (shadcn's focus-visible:ring-* utilities) can override the outline. */
+@layer base {
+  *:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Selection color */
+::selection {
+  background: var(--accent-200);
+  color: var(--primary-900);
+}
+
+/* Skip to content link for accessibility */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-900);
+  color: white;
+  border-radius: 0 0 0.5rem 0.5rem;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* Print styles */
+@media print {
+  /* Hide non-essential UI */
+  header,
+  aside,
+  nav,
+  .skip-to-content,
+  button,
+  select,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  /* Reset sidebar margin */
+  main {
+    margin-left: 0 !important;
+  }
+
+  /* Reset backgrounds */
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Remove shadows and borders for clean print */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Ensure content is full width */
+  main {
+    padding: 0 !important;
+  }
+
+  .max-w-5xl,
+  .max-w-4xl,
+  .max-w-3xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  /* Page breaks */
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+
+  table, figure, img {
+    page-break-inside: avoid;
+  }
+
+  /* Keep links readable */
+  a[href]::after {
+    content: none;
+  }
+
+  /* Meeting viewer: make sidebar items flow vertically for print */
+  aside {
+    width: 100% !important;
+    border: none !important;
+  }
+
+  /* Status badges print nicely */
+  .rounded-full {
+    border: 1px solid #999 !important;
+  }
+}
+
+/* Tiptap editor styles */
+.tiptap {
+  outline: none;
+}
+
+.tiptap h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-900);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.tiptap h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary-800);
+  margin: 1.25rem 0 0.5rem;
+}
+
+.tiptap p {
+  margin: 0.5rem 0;
+}
+
+.tiptap ul,
+.tiptap ol {
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.tiptap ul {
+  list-style-type: disc;
+}
+
+.tiptap ol {
+  list-style-type: decimal;
+}
+
+.tiptap li {
+  margin: 0.25rem 0;
+}
+
+.tiptap blockquote {
+  border-left: 3px solid var(--accent-500);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.tiptap hr {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 1.5rem 0;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-light);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Smooth sidebar width transitions */
+@media (min-width: 768px) {
+  #main-content {
+    transition: margin-left 0.3s ease;
+  }
+
+  /* Don't animate main sideways during skeleton handoff. */
+  #main-content[data-route-overlay="active"],
+  #main-content[data-route-awaiting-reveal="true"],
+  #main-content[data-route-transition-lock="true"] {
+    transition: none;
+  }
+}
+
+/* Hide stale page content under the skeleton overlay. Opacity beats descendants
+   that set visibility:visible; the fixed overlay (z-100) blocks interaction. */
+body[data-route-transition="active"] #main-content [data-route-page],
+#main-content[data-route-overlay="active"] [data-route-page],
+#main-content[data-route-awaiting-reveal="true"] [data-route-page] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Ensure browser-native time picker icon is always visible */
+input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  cursor: pointer;
+}
+
+/* Immersive mode: hide nav chrome and lock the page to one scroll surface.
+   The viewer is position:fixed (see agenda-viewer-client), so without
+   overflow:hidden on html/body/main the empty document behind it still
+   grows a second scrollbar into blank space. */
+body.immersive-mode aside[role="banner"],
+body.immersive-mode .nav-sub-sidebar,
+body.immersive-mode .mobile-header {
+  display: none !important;
+}
+body.immersive-mode #main-content {
+  margin-left: 0 !important;
+  padding-top: 0 !important;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden !important;
+}
+body.immersive-mode #main-content > [data-route-page] {
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  min-height: 0;
+}
+body.immersive-mode {
+  overflow: hidden !important;
+  height: 100%;
+  max-height: 100%;
+  overscroll-behavior: none;
+  scrollbar-gutter: auto;
+}
+html:has(body.immersive-mode) {
+  overflow: hidden !important;
+  height: 100%;
+  max-height: 100%;
+  overscroll-behavior: none;
+  scrollbar-gutter: auto;
+}
+
+/* Desktop only: push main content past the sidebar.
+   Not an inline style so @media can control it — inline styles on <html>
+   (set by NavBar's JS) cannot be overridden by CSS var tricks. */
+@media (min-width: 768px) {
+  #main-content {
+    margin-left: var(--sidebar-width, 232px);
+    /* Pages with the side-panel rail (the editors) give back the rail's width
+       on the right too, so a centred column sits on the same axis as on a page
+       without one — Dashboard → Edit Agenda no longer jumps the column right by
+       half the rail. Only out of spare room: never more than leaves the 64rem
+       (max-w-5xl) column its full width, so on a narrow window it is 0 and the
+       column is no narrower than before. Set by NavBar; 0 with no rail. */
+    padding-right: clamp(
+      0px,
+      calc(100% - var(--sidebar-width, 232px) - 64rem),
+      var(--side-rail-balance, 0px)
+    );
+  }
+}
+
+/* Safe area insets for notched phones */
+@supports (padding: env(safe-area-inset-top)) {
+  .mobile-header {
+    padding-top: env(safe-area-inset-top);
+  }
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Description viewer — render HTML from rich text editor */
+.description-viewer ul { list-style: disc; padding-left: 1.5rem; margin: 0 0 0.5rem; }
+.description-viewer ol { list-style: decimal; padding-left: 1.5rem; margin: 0 0 0.5rem; }
+.description-viewer li { margin: 0.25rem 0; }
+.description-viewer p { margin: 0 0 0.5rem; }
+.description-viewer p:last-child { margin-bottom: 0; }
+/* Same ratios as the editor's own live preview (description-editor.tsx) so a
+   heading or link looks the same whether you're typing it or reading it. */
+.description-viewer h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.5rem; }
+.description-viewer h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.5rem; }
+.description-viewer h3 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 0.5rem; }
+.description-viewer a { color: var(--primary-600, #2563eb); text-decoration: underline; }
+
+/* Immersive agenda reading column. The base spacing above is tuned for compact
+   editor previews, where 0.5rem reads fine at a short measure. In the viewer the
+   mock sets prose at 14.5px/1.68 — sized in em so the whole rhythm scales with
+   the A−/A+ control. Must stay after the .description-viewer rules: equal
+   specificity, so source order decides. */
+.agenda-prose p { margin: 0 0 0.9em; }
+.agenda-prose p:last-child { margin-bottom: 0; }
+.agenda-prose ul,
+.agenda-prose ol { margin: 0 0 0.9em; padding-left: 1.35em; }
+.agenda-prose ul:last-child,
+.agenda-prose ol:last-child { margin-bottom: 0; }
+.agenda-prose li { margin: 0.35em 0; padding-left: 0.15em; }
+.agenda-prose li:last-child { margin-bottom: 0; }
+.agenda-prose h1 { font-size: 1.5em; font-weight: 600; margin: 0 0 0.6em; }
+.agenda-prose h2 { font-size: 1.25em; font-weight: 600; margin: 0 0 0.6em; }
+.agenda-prose h3 { font-size: 1.0625em; font-weight: 600; margin: 0 0 0.6em; }
+
+/* Notes agenda style: a highlighter over each line of an HTML motion (the
+   section recommended action), matching the inline highlight on an item's
+   plain-text motion. Paragraphs go inline so the colour hugs the text and
+   clones onto every wrapped line; the ::before restores the gap between
+   paragraphs. Tiptap wraps list-item text in <p>, so lists are covered too.
+   After the .agenda-prose rules: same specificity, so source order decides. */
+.notes-mark p {
+  display: inline;
+  margin: 0 -3px;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: var(--notes-mark);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.notes-mark p + p::before {
+  content: "";
+  display: block;
+  height: 0.6em;
+}
+
+/* Description viewer — table base styling (desktop / wide screens) */
+.description-viewer table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: inherit;
+}
+.description-viewer th,
+.description-viewer td {
+  border: 1px solid var(--text-light);
+  padding: 0.1rem 0.35rem;
+  text-align: left;
+  vertical-align: top;
+}
+.description-viewer th {
+  background: var(--surface-container, #f1f4f6);
+  font-weight: 600;
+}
+
+/* Card-based responsive collapse: rows become cards on narrow viewports.
+   data-label is injected at render time from each column's <th> text. */
+@media (max-width: 640px) {
+  .description-viewer table,
+  .description-viewer thead,
+  .description-viewer tbody,
+  .description-viewer tr,
+  .description-viewer th,
+  .description-viewer td { display: block; width: 100%; }
+  /* Hide both <thead> and any header-only first row that Tiptap places
+     inside <tbody> — its column labels appear inline via td::before. */
+  .description-viewer thead,
+  .description-viewer tr:has(> th):not(:has(> td)) { position: absolute; left: -9999px; }
+  .description-viewer tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    background: var(--surface);
+  }
+  .description-viewer td {
+    border: none;
+    padding: 0.35rem 0;
+    display: block;
+    text-align: left;
+  }
+  .description-viewer td + td {
+    border-top: 1px dashed var(--border-light);
+    margin-top: 0.35rem;
+  }
+  .description-viewer td[data-label]:not([data-label=""])::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.15rem;
+  }
+}
+
+
+/* Font-size scrubber (sidebar + agenda TOC). Native range, restyled as a
+   short track with a circular thumb — click the track or drag. Colors come
+   from --font-size-slider-* so the same control works on navy nav chrome
+   and on the light agenda sidebar. */
+.font-size-slider-wrap {
+  /* Let the tick sit on the track without stealing the range's hit target. */
+  display: flex;
+  align-items: center;
+}
+.font-size-slider-default-tick {
+  position: absolute;
+  top: 50%;
+  /* Center the 2px tick on the default value's track position. */
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  transform: translateY(-50%);
+  border-radius: 1px;
+  background: var(--font-size-slider-fg, currentColor);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+.font-size-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  /* px, not rem — this control sets the root font-size, so rem would make
+     the scrubber itself grow/shrink as the reader drags it. */
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+  /* Kill the UA bright-blue accent; thumb/progress follow the A-label color. */
+  accent-color: var(--font-size-slider-fg, currentColor);
+}
+.font-size-slider:focus-visible {
+  outline: 2px solid var(--font-size-slider-fg, currentColor);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+.font-size-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--font-size-slider-track, rgba(0, 0, 0, 0.2));
+}
+.font-size-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--font-size-slider-fg, currentColor);
+  background: var(--font-size-slider-fg, currentColor);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--font-size-slider-fg, currentColor) 18%, transparent);
+}
+.font-size-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--font-size-slider-track, rgba(0, 0, 0, 0.2));
+}
+.font-size-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--font-size-slider-fg, currentColor);
+}
+.font-size-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--font-size-slider-fg, currentColor);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--font-size-slider-fg, currentColor) 18%, transparent);
+}
+
+/* Minutes: a phrase that usually stands in for a speaker ("a member asked").
+   A nudge to look, not an error — decoration only, never saved or exported.
+   Clicking it selects the phrase and opens "Replace with name"
+   (src/components/tiptap-name-nudge.ts). */
+.ProseMirror .bd-name-nudge {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--warning);
+  text-decoration-skip-ink: none;
+  cursor: pointer;
+}
+
+/* ProseMirror (Tiptap) table styles */
+.ProseMirror table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: inherit;
+}
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid var(--text-light);
+  padding: 0.1rem 0.35rem;
+  text-align: left;
+  vertical-align: top;
+  min-width: 2rem;
+}
+.ProseMirror th {
+  background: var(--surface-container, #f1f4f6);
+  font-weight: 600;
+}
+.ProseMirror .selectedCell::after {
+  background: rgba(var(--accent-600-rgb, 59 130 246) / 0.12);
+  content: "";
+  left: 0; right: 0; top: 0; bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+@keyframes progress-indeterminate {
+  0% { transform: translateX(-250%); }
+  100% { transform: translateX(400%); }
+}
+
+/* Cold-load screen (AppBootLoader): a thin bar sweeping under the logo. It is
+   rendered before any district data, so it uses BoardDrive's own navy rather
+   than the district's brand colors. */
+.boot-loader-bar {
+  position: relative;
+  width: 160px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--primary-200);
+}
+.boot-loader-bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: inherit;
+  background: var(--primary-700);
+  animation: boot-loader-sweep 1.4s ease-in-out infinite;
+}
+@keyframes boot-loader-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+@keyframes boot-loader-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No sweep; a full-width bar that slowly brightens and dims still says
+     "working" without motion across the screen. */
+  .boot-loader-bar__fill {
+    width: 100%;
+    transform: none;
+    animation: boot-loader-breathe 2s ease-in-out infinite;
+  }
+}
+
+/* Packet modal → top-right download shelf handoff */
+@keyframes modal-handoff-shrink-inner {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes modal-handoff-overlay-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.modal-handoff-shrink-inner {
+  animation: modal-handoff-shrink-inner 350ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  /* transform-origin set inline → top-right download shelf */
+}
+
+.modal-handoff-overlay-fade {
+  animation: modal-handoff-overlay-fade 350ms ease-out forwards;
+}
+
+/* High-contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --border: #1e293b;
+    --border-light: #334155;
+    --border-strong: #0f172a;
+    --text-light: #1e293b;
+    --text-muted: #0f172a;
+  }
+}
+
+/* ── Agenda viewer (/meetings/[id]) ───────────────────────────────────────
+   Previously an inline <style> tag re-emitted on every render of
+   agenda-viewer-client.tsx, plus three framer-motion animations. Both moved
+   here so the viewer ships no animation runtime. */
+
+.agenda-scroll { scrollbar-color: rgba(0, 0, 0, 0.22) transparent; }
+.agenda-scroll::-webkit-scrollbar { width: 21px; }
+.agenda-scroll::-webkit-scrollbar-track { background: transparent; }
+.agenda-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 10px;
+  min-height: 48px;
+  border: none;
+}
+.agenda-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.38); }
+
+/* Mobile: item letters stack above titles so content uses full width. */
+@media (max-width: 767px) {
+  .agenda-item-row {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .agenda-item-prefix { padding-top: 0 !important; }
+  .agenda-section-motion { margin-left: 0 !important; }
+}
+
+@keyframes agenda-toc-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes agenda-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes agenda-dialog-in {
+  from { opacity: 0; transform: scale(0.95) translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The TOC rows used to stagger in (`agenda-toc-in` with a per-row delay, `both`
+   so each stayed invisible through its delay). That animation was the single
+   loudest part of the dashboard→viewer transition: an entrance animation whose
+   whole job is to announce "I am new", on the element we now want to read as
+   the SAME sidebar arriving at a new width.
+   It also actively fights the view transition — the browser is interpolating
+   the sidebar's snapshot while this animates its contents' opacity underneath,
+   so the two compete over the same pixels. Keep the class (the rows are still
+   selected by it) and keep the keyframes, but the rows no longer animate. */
+.agenda-modal-backdrop { animation: agenda-backdrop-in 0.2s both; }
+.agenda-modal-panel { animation: agenda-dialog-in 0.22s both; }
+
+/* framer-motion's MotionConfig reducedMotion="user" used to cover these. */
+@media (prefers-reduced-motion: reduce) {
+  .agenda-modal-backdrop,
+  .agenda-modal-panel {
+    animation: none;
+  }
+}
+
+/* ── Route loading transitions ────────────────────────────────────────────
+   .content-reveal is a plain marker now: the page-level wait is the top
+   progress bar (NavigationProgress), and a cold load shows the bouncing logo
+   (app-boot-loader.tsx). */
+
+/* Scoped entrance for content that replaces a visible skeleton after a cold
+   client-side data fetch (e.g. the agenda editor hydrating without a warm
+   prefetch). Short enough to read as arrival, not as an animation. Warm
+   hydrations must not apply this class. */
+@keyframes content-pop-in {
+  from { opacity: 0; }
+}
+.content-pop-in {
+  animation: content-pop-in 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-pop-in {
+    animation: none;
+  }
+}
+
+/* Success dialog badge pop-in — replaces a framer-motion spring
+   (stiffness 260 / damping 18); the back-out curve stands in for its overshoot. */
+@keyframes success-badge-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+.success-dialog-badge {
+  animation: success-badge-in 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 50ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .success-dialog-badge { animation: none; }
+}
+
+
+/* Settings search — flashes the field a result points at, so landing on a
+   dense page ("AI Tools", fifteen toggles) still shows you which row you
+   asked for. Outline rather than background so it reads on cards of any
+   colour and shifts nothing in the layout. */
+@keyframes setting-flash {
+  0%   { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+  15%  { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35); }
+  100% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0); }
+}
+.setting-flash {
+  border-radius: 0.5rem;
+  animation: setting-flash 1600ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .setting-flash { animation: none; }
+}
+
+/* The admin pages' mount fade-and-rise — see src/components/fade-in.tsx.
+   `both` fill mode matters: a staggered card must already be transparent
+   before its delay elapses, or it flashes at full opacity and then animates. */
+@keyframes fade-in-rise {
+  from { opacity: 0; transform: translateY(var(--fade-in-y, 12px)); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in-rise { animation: fade-in-rise 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-rise { animation: none; }
+}
+
+/* Waiting-game tiles — see src/components/waiting-game-2048.tsx.
+
+   A tile is placed by the individual `translate` property and sized to one
+   cell, so the four-column grid underneath needs no counterpart here: one
+   step across is the tile's own width plus the gap. Sliding is a transition
+   on `translate` alone, which leaves `scale` free for the arrival pops below
+   — animating `transform` for both would mean the pop overwriting the
+   position every frame.
+   
+   Both arrivals are delayed by exactly the slide duration. A merged or
+   spawned tile that appeared while its neighbours were still travelling
+   would read as materialising out of nowhere, which is the thing the slide
+   was added to fix. `both` fill keeps them invisible through that delay
+   rather than flashing at full size first. */
+.wg-tile {
+  width: calc((100% - 3 * var(--wg-gap)) / 4);
+  height: calc((100% - 3 * var(--wg-gap)) / 4);
+  transition: translate var(--wg-slide) ease-in-out;
+}
+
+/* A tile the player just created by merging: grows past full size and settles,
+   so a merge is felt and not merely seen. */
+@keyframes wg-tile-merged {
+  0% { opacity: 0; scale: 0.6; }
+  60% { opacity: 1; scale: 1.08; }
+  100% { opacity: 1; scale: 1; }
+}
+.wg-tile-merged { animation: wg-tile-merged 170ms ease-out var(--wg-slide) both; }
+
+/* The tile the board adds after each move. Quieter than a merge: the player
+   did not earn it, so it should not celebrate. */
+@keyframes wg-tile-new {
+  from { opacity: 0; scale: 0.55; }
+  to { opacity: 1; scale: 1; }
+}
+.wg-tile-new { animation: wg-tile-new 130ms ease-out var(--wg-slide) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-tile { transition: none; }
+  .wg-tile-merged,
+  .wg-tile-new { animation: none; }
+}
+
+/* Sidebar nav icons — a brief semantic motion when the row is hovered, so
+   the rail feels a little more alive. Prefer reduced-motion: none. Trigger
+   is the row (`data-nav-row`), not the glyph, so moving onto the label still
+   plays it. Transforms only — the tab row does not resize. Lucide renders
+   an <svg>; transform-box keeps rotate/translate centered on the glyph
+   rather than the viewport. Dashboard is here too now — it was the last glyph
+   animated in JS, and framer-motion rode into every page's chunk for it. */
+.nav-icon {
+  flex-shrink: 0;
+  display: block;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-nav-row]:hover .nav-icon-archive {
+  animation: nav-icon-archive 0.45s ease;
+}
+@keyframes nav-icon-archive {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-4px); }
+  60% { transform: translateY(2px); }
+  80% { transform: translateY(-1px); }
+}
+[data-nav-row]:hover .nav-icon-library {
+  animation: nav-icon-library 0.45s ease;
+}
+@keyframes nav-icon-library {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-14deg); }
+  65% { transform: rotate(8deg); }
+}
+[data-nav-row]:hover .nav-icon-settings {
+  animation: nav-icon-settings 0.55s ease;
+}
+@keyframes nav-icon-settings {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(40deg); }
+  70% { transform: rotate(18deg); }
+}
+[data-nav-row]:hover .nav-icon-command {
+  animation: nav-icon-command 0.5s ease;
+}
+@keyframes nav-icon-command {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-18deg); }
+  60% { transform: rotate(12deg); }
+}
+[data-nav-row]:hover .nav-icon-help {
+  animation: nav-icon-help 0.45s ease;
+}
+@keyframes nav-icon-help {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-3px) rotate(-10deg); }
+  65% { transform: translateY(1px) rotate(6deg); }
+}
+/* Dashboard: the four tiles shuffle one place clockwise and back. Each rect
+   translates by 11 user units — the gap between the two columns/rows in the
+   24-unit viewBox — holding at the midpoint from 40% to 60%, which is what the
+   framer keyframe `times: [0, 0.4, 0.6, 1]` expressed. Targets the rects rather
+   than the glyph, so the four move independently. */
+[data-nav-row]:hover .nav-icon-dashboard rect:nth-of-type(1) {
+  animation: nav-icon-dashboard-right 0.8s ease-in-out;
+}
+[data-nav-row]:hover .nav-icon-dashboard rect:nth-of-type(2) {
+  animation: nav-icon-dashboard-down 0.8s ease-in-out;
+}
+[data-nav-row]:hover .nav-icon-dashboard rect:nth-of-type(3) {
+  animation: nav-icon-dashboard-left 0.8s ease-in-out;
+}
+[data-nav-row]:hover .nav-icon-dashboard rect:nth-of-type(4) {
+  animation: nav-icon-dashboard-up 0.8s ease-in-out;
+}
+@keyframes nav-icon-dashboard-right {
+  0%, 100% { transform: translateX(0); }
+  40%, 60% { transform: translateX(11px); }
+}
+@keyframes nav-icon-dashboard-down {
+  0%, 100% { transform: translateY(0); }
+  40%, 60% { transform: translateY(11px); }
+}
+@keyframes nav-icon-dashboard-left {
+  0%, 100% { transform: translateX(0); }
+  40%, 60% { transform: translateX(-11px); }
+}
+@keyframes nav-icon-dashboard-up {
+  0%, 100% { transform: translateY(0); }
+  40%, 60% { transform: translateY(-11px); }
+}
+[data-nav-row]:hover .nav-icon-logout {
+  animation: nav-icon-slide 0.4s ease;
+}
+@keyframes nav-icon-slide {
+  0%, 100% { transform: translateX(0); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-nav-row]:hover .nav-icon,
+  /* Dashboard animates its rects rather than the glyph, so it needs naming
+     here or it would keep moving after the others stopped. */
+  [data-nav-row]:hover .nav-icon-dashboard rect {
+    animation: none !important;
+  }
+}
+
+/* Board Questions targeted review — numbers each question via CSS counter
+   rather than reparsing the stored HTML. item_board_questions already writes
+   one <p> per question (see that prompt), so this is a pure display layer:
+   it numbers reviews generated before this rule existed too, not just new
+   ones. See ModelHalfCard in targeted-review-tabs.tsx. */
+.review-numbered-questions {
+  counter-reset: review-question;
+}
+.review-numbered-questions > p {
+  counter-increment: review-question;
+  position: relative;
+  padding-left: 1.75rem;
+}
+.review-numbered-questions > p + p {
+  margin-top: 0.75rem;
+}
+.review-numbered-questions > p::before {
+  content: counter(review-question) ".";
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Finalized minutes (beta — minutesFinishIn = "app")
+   src/app/meetings/[id]/minutes-review/minutes-finalized.tsx
+
+   The paper sheet, holding ONE document. The header copies the agenda PDF's
+   (`AgendaHeader` in src/lib/pdf/agenda-pdf.tsx): logo beside two strong
+   lines, a dark rule, date / time / location, a soft rule. It is chrome, not
+   text; each line is typed over in place and saved with the document.
+--------------------------------------------------------------------------- */
+
+.minutes-final-letterhead {
+  margin-bottom: 1.5rem;
+}
+/* Each header line is a borderless textarea that reads as the text it holds;
+   the tint on hover and focus is the only hint that it can be typed over, and
+   an empty line's placeholder never prints. */
+.minutes-final-letterhead .field {
+  display: block;
+  margin: 0 -0.25rem;
+  padding: 0 0.25rem;
+  width: calc(100% + 0.5rem);
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  outline: none;
+}
+.minutes-final-letterhead .field::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+  opacity: 0.7;
+}
+@media screen {
+  .minutes-final-letterhead .field:hover {
+    background: rgba(0, 0, 0, 0.035);
+  }
+  .minutes-final-letterhead .field:focus {
+    background: rgba(0, 0, 0, 0.05);
+  }
+}
+@media print {
+  .minutes-final-letterhead .field:placeholder-shown {
+    display: none;
+  }
+}
+.minutes-final-letterhead .head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.minutes-final-letterhead .logo {
+  width: auto;
+  height: 4rem;
+  max-width: 12rem;
+  flex: none;
+  object-fit: contain;
+}
+/* The district's own header layouts (Minutes Tools). Sizes are the exports'
+   boxes in points — a centered image 50pt tall at most, 360pt wide; an
+   image-only banner 110pt tall, full width — and never enlarged past the
+   image's own pixels, same as the PDF and Word. */
+.minutes-final-letterhead.layout-center .head,
+.minutes-final-letterhead.layout-image-only .head {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.minutes-final-letterhead.layout-center .logo {
+  height: auto;
+  max-height: 50pt;
+  max-width: 360pt;
+}
+.minutes-final-letterhead.layout-image-only .logo {
+  height: auto;
+  max-height: 110pt;
+  max-width: 100%;
+}
+.minutes-final-letterhead.layout-center .head > div,
+.minutes-final-letterhead.layout-center .title,
+.minutes-final-letterhead.layout-center .district {
+  width: 100%;
+  text-align: center;
+}
+/* Title and district: the district's size (--minutes-head-pt, set on the
+   header) against the 11pt body, which this sheet draws at 1rem. */
+.minutes-final-letterhead .title {
+  font-size: calc(1rem * var(--minutes-head-pt, 15) / 11);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.minutes-final-letterhead .district {
+  margin-top: 0.25rem;
+  font-size: calc(1rem * var(--minutes-head-pt, 15) / 11);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.minutes-final-letterhead .rule-dark {
+  margin: 0.75rem 0 0.875rem;
+  border-bottom: 1px solid currentColor;
+}
+.minutes-final-letterhead .rule-soft {
+  margin: 0.5rem 0 0;
+  border-bottom: 1px solid var(--border);
+}
+.minutes-final-letterhead .date {
+  font-weight: 700;
+  line-height: 1.5;
+}
+.minutes-final-letterhead .meta {
+  line-height: 1.5;
+}
+
+/* Matches the exports (src/lib/minutes/text-sizes.ts): 1.15 line spacing,
+   one text size, and no gap above or below any block — the document's own
+   blank lines are its only spacing, so the page and the file read alike.
+   The sheet is not drawn at page scale, so 11pt is drawn at the app's text
+   size and every other size is scaled against it. */
+.minutes-final-body {
+  cursor: text;
+  /* Google Docs' 1.15 is a multiple of Arial's own line (1.15 of its size),
+     so it sets 1.15 × 1.15 of the size: MINUTES_RENDERED_LINE_HEIGHT. CSS
+     multiplies the size, so it is written out here. */
+  line-height: 1.3225;
+}
+.minutes-final-body .ProseMirror {
+  outline: none;
+  min-height: 12rem;
+}
+.minutes-final-body .ProseMirror > * + * {
+  margin-top: 0;
+}
+.minutes-final-body .ProseMirror li + li {
+  margin-top: 0;
+}
+/* The size picker's 13 / 15 / 17pt, stored as headings (BLOCK_POINT_SIZES in
+   src/lib/minutes/text-sizes.ts) and scaled against the 11pt body. Bold, as
+   every export prints them; no margins, like every other block. */
+.minutes-final-body .ProseMirror h3 {
+  font-size: calc(1em * 13 / 11);
+}
+.minutes-final-body .ProseMirror h2 {
+  font-size: calc(1em * 15 / 11);
+}
+.minutes-final-body .ProseMirror h1 {
+  font-size: calc(1em * 17 / 11);
+}
+.minutes-final-body .ProseMirror h1,
+.minutes-final-body .ProseMirror h2,
+.minutes-final-body .ProseMirror h3 {
+  font-weight: 700;
+  line-height: inherit;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+/* Google Docs' list positions (LIST_*_INDENT_PT): text at 0.5", the marker
+   ending just before it, against the 11pt body this sheet draws at 1em. */
+.minutes-final-body .ProseMirror ul {
+  list-style: disc;
+  padding-left: calc(1em * 36 / 11);
+}
+.minutes-final-body .ProseMirror ol {
+  list-style: decimal;
+  padding-left: calc(1em * 36 / 11);
+}
+.minutes-final-body .ProseMirror li > p {
+  margin: 0;
+}
+/* The shared `.tiptap` rules above give paragraphs, lists and items their own
+   gaps. The finalized .docx and PDF set none, so the page must not either, or
+   a blank line here is not the blank line printed. Vertical
+   margins only: the indent extension writes an inline margin-left. */
+.minutes-final-body .ProseMirror p,
+.minutes-final-body .ProseMirror li {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.minutes-final-body .ProseMirror ul,
+.minutes-final-body .ProseMirror ol {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.minutes-final-body .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.minutes-final-body .ProseMirror th,
+.minutes-final-body .ProseMirror td {
+  border: 1px solid var(--border-light);
+  padding: 0.25rem 0.5rem;
+  vertical-align: top;
+}
+.minutes-final-body .ProseMirror a {
+  color: var(--primary-700);
+  text-decoration: underline;
+}
+.minutes-final-body .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------------------
+   Paper minutes editor (beta — minutesPaperEditorEnabled)
+   src/app/meetings/[id]/minutes-review/minutes-paper-client.tsx
+
+   One sheet on the same page chrome as the agenda editor, and no field drawn
+   as a box. The rule the whole layout rests on: nothing here gets a border.
+   A field says it is editable by tinting on hover and focus, and a motion
+   says it is structured by opening into a washed block — never by looking
+   like an input.
+--------------------------------------------------------------------------- */
+
+.minutes-paper-canvas {
+  padding-bottom: 8rem;
+}
+
+.minutes-paper-sheet {
+  /* Full width of the content column (max-w-5xl) — same as the agenda
+     editor's meeting tile and the sticky Draft Minutes title above it. */
+  width: 100%;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg, 0.5rem);
+  padding: 4rem 1.25rem 5rem;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .minutes-paper-sheet {
+    padding: 5.25rem 3.5rem 6rem;
+  }
+}
+
+/* The finalized sheet hangs straight off the toolbar above it (which is
+   rounded on top and open at the bottom), so its own top corners are square. */
+/* Arimo has Arial's exact metrics; it stands in where Arial is not installed
+   (Linux), so the finalized page sets lines like Google Docs everywhere. */
+@font-face {
+  font-family: "Arimo";
+  src: url("/fonts/arimo/Arimo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arimo";
+  src: url("/fonts/arimo/Arimo-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arimo";
+  src: url("/fonts/arimo/Arimo-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arimo";
+  src: url("/fonts/arimo/Arimo-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.minutes-final-sheet {
+  /* Google Docs' default face (MINUTES_FONT in src/lib/minutes/text-sizes.ts),
+     letterhead included, as the exports print it. */
+  font-family: Arial, Arimo, "Liberation Sans", Helvetica, sans-serif;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  /* Every word of the minutes prints black (letterhead included), so the page
+     shows it black. The sheet is white in both themes. */
+  color: #000;
+}
+
+/* The ruler under the finalized toolbar. It spans the sheet and reads 0–8.5
+   inches across it; the white strip is the text column, the grey ends are the
+   sheet's own side padding — the way a word processor draws it. */
+.minutes-ruler {
+  --ruler-margin: 1.25rem;
+  position: relative;
+  height: calc(1.5rem + 1px);
+  overflow: hidden;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+  background:
+    linear-gradient(var(--card), var(--card)) center / calc(100% - 2 * var(--ruler-margin)) 100% no-repeat,
+    rgba(0, 0, 0, 0.035);
+  color: rgba(0, 0, 0, 0.42);
+  font-size: 0.625rem;
+  line-height: 1;
+}
+@media (min-width: 768px) {
+  .minutes-ruler {
+    --ruler-margin: 3.5rem;
+  }
+}
+.minutes-ruler-ticks {
+  --tick: linear-gradient(to right, rgba(0, 0, 0, 0.22) 1px, transparent 1px);
+  position: absolute;
+  inset: 0;
+  background-image: var(--tick), var(--tick), var(--tick);
+  background-size:
+    calc(100% / 8.5) 6px,
+    calc(100% / 17) 4px,
+    calc(100% / 34) 2px;
+  background-position: left bottom;
+  background-repeat: repeat-x;
+}
+.minutes-ruler-label {
+  position: absolute;
+  top: 0.25rem;
+  transform: translateX(-50%);
+  font-weight: 600;
+}
+.minutes-ruler-marker {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--primary-800);
+}
+.minutes-ruler-marker.left {
+  left: calc(var(--ruler-margin) - 4px);
+}
+.minutes-ruler-marker.right {
+  right: calc(var(--ruler-margin) - 4px);
+}
+
+.minutes-paper-letterhead {
+  text-align: center;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.minutes-paper-letterhead .district {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-800);
+}
+.minutes-paper-letterhead h1,
+.minutes-paper-letterhead .minutes-label {
+  font-family: var(--font-display);
+  font-size: 1.4375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.minutes-paper-letterhead h1 {
+  margin: 0.5rem 0 0.125rem;
+}
+.minutes-paper-letterhead .minutes-label {
+  margin-bottom: 0.25rem;
+}
+.minutes-paper-letterhead .meta {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* Letterhead fields — org name, title, date, location. Same borderless,
+   auto-growing textarea as `.minutes-paper-motiontext`, just centered and set
+   in the letterhead's own faces rather than the body copy's. */
+.minutes-paper-letterhead .letterhead-field {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  padding: 0.0625rem 0.25rem;
+  margin: 0 auto;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  transition: background-color 0.12s ease;
+}
+.minutes-paper-letterhead .letterhead-field:hover {
+  background: var(--surface-warm);
+}
+.minutes-paper-letterhead .letterhead-field:focus {
+  background: color-mix(in srgb, var(--primary-50) 80%, transparent);
+}
+.minutes-paper-letterhead .letterhead-field::placeholder {
+  color: var(--text-light);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.minutes-paper-section {
+  margin-top: 1.75rem;
+}
+/* The section tile — the form layout's section band on the sheet: the number
+   in a rounded square on grey, frozen under the sticky chrome while its
+   section scrolls beneath it. Screen chrome only; the .docx heading is plain.
+   The chrome's height reaches here as --paper-chrome-h (minutes-paper-client);
+   phones add the 3.5rem mobile nav it sits under. */
+.minutes-paper-section > h2 {
+  position: sticky;
+  top: calc(3.5rem + var(--paper-chrome-h, 0px));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 -0.5rem 0.625rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--surface-container-highest);
+  color: var(--primary-900);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+@media (min-width: 768px) {
+  .minutes-paper-section > h2 {
+    top: var(--paper-chrome-h, 0px);
+  }
+}
+.minutes-paper-section > h2 .num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--primary-700);
+  color: #fff;
+  font-size: 0.9375rem;
+}
+
+/* An entry is one paragraph of the record. Items are indented a quarter inch,
+   matching ITEM_INDENT in the .docx builder. */
+.minutes-paper-entry {
+  margin: 0 0 0.75rem;
+  border-radius: 0.25rem;
+  /* Clear the sticky chrome and the frozen section tile under it. */
+  scroll-margin-top: calc(var(--paper-chrome-h, 5rem) + 4rem);
+  transition: box-shadow 0.3s ease;
+}
+.minutes-paper-entry.is-item {
+  padding-left: 1.5rem;
+}
+.minutes-paper-entry.is-flashing {
+  box-shadow: 0 0 0 2px var(--border);
+}
+
+/* The writing surface. No border in any state — a wash is the whole
+   affordance. Negative margins keep the text on the column's own measure
+   while the tint still reads as a field. */
+.minutes-paper-notes {
+  /* flow-root contains the floated title span (below) so a long, wrapped
+     title's full height is counted — otherwise the box collapses to the
+     non-floated text's height and the next entry's motion block overlaps it. */
+  display: flow-root;
+  margin: 0 -0.375rem;
+  padding: 0 0.375rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.12s ease;
+}
+/* Focus (click into the field) is light blue — the current-item colour in
+   both columns. No hover wash: idle until you commit. Section tiles are grey. */
+.minutes-paper-notes:focus-within {
+  background: var(--primary-100);
+}
+.minutes-paper-notes .ProseMirror {
+  outline: none;
+  min-height: 1.7em;
+}
+.minutes-paper-notes .ProseMirror p {
+  margin: 0 0 0.5rem;
+}
+.minutes-paper-notes .ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+.minutes-paper-notes .ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+.minutes-paper-notes .ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+.minutes-paper-notes .ProseMirror table {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+}
+.minutes-paper-notes .ProseMirror th,
+.minutes-paper-notes .ProseMirror td {
+  border: 1px solid var(--border-light);
+  padding: 0.25rem 0.5rem;
+}
+/* Placeholder, same as every other TipTap field in the app. */
+.minutes-paper-notes .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--text-light);
+  font-style: italic;
+}
+/* A field with a lead title (bold "Item title:" span, also float-left) already
+   has a float competing for the same line. The height:0 trick above assumes
+   it's the only float, so when the lead wraps to fill the width, this one gets
+   pushed below it but reports no height — its text then paints past the
+   container's bottom, over whatever follows. Falling back to a normal inline
+   box here lets it wrap beside/below the lead like ordinary text, so its real
+   line height is counted. */
+.minutes-paper-notes.has-lead .ProseMirror p.is-editor-empty:first-child::before {
+  float: none;
+  height: auto;
+}
+
+/* A motion / roll call: always a grey wash so the structured blocks read as
+   one kind of thing — not white when closed and a colour when open. Grey,
+   not light blue: that is the current-item colour. */
+.minutes-paper-motion {
+  margin: 0.25rem -0.5rem 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  cursor: text;
+  background: var(--surface-warm);
+  transition: background-color 0.16s ease;
+}
+.minutes-paper-motion:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+/* Open: same wash, a little more padding so the controls have room. Not a
+   card, not a popover — the page reflows below it and that is the accepted
+   cost of editing where the reading happened. */
+.minutes-paper-motion.is-open {
+  cursor: default;
+  background: var(--surface-warm);
+  margin: 0.625rem -0.875rem;
+  padding: 0.75rem 0.875rem 0.6875rem;
+}
+
+.minutes-paper-motiontext {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+.minutes-paper-motiontext textarea {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font: inherit;
+  color: var(--text);
+  line-height: inherit;
+  padding: 0;
+  overflow: hidden;
+}
+.minutes-paper-motiontext textarea::placeholder {
+  color: var(--text-light);
+  font-style: italic;
+}
+.minutes-paper-motiontext textarea:focus {
+  background: color-mix(in srgb, var(--primary-50) 80%, transparent);
+  border-radius: 0.25rem;
+}
+
+/* Draft Minutes, Cards layout (minutes-card-deck.tsx): the card slides out one
+   side as the next slides in from the other. Reduced motion keeps a 1ms
+   animation rather than none, because the deck drops the leaving card on the
+   arriving card's animationend. */
+@keyframes minutes-card-in-next { from { transform: translateX(104%); } to { transform: none; } }
+@keyframes minutes-card-in-prev { from { transform: translateX(-104%); } to { transform: none; } }
+@keyframes minutes-card-out-next { from { transform: none; } to { transform: translateX(-104%); } }
+@keyframes minutes-card-out-prev { from { transform: none; } to { transform: translateX(104%); } }
+.minutes-card-in-next { animation: minutes-card-in-next 0.38s cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+.minutes-card-in-prev { animation: minutes-card-in-prev 0.38s cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+.minutes-card-out-next { animation: minutes-card-out-next 0.38s cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+.minutes-card-out-prev { animation: minutes-card-out-prev 0.38s cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+/* Draft Minutes AI drawer: one entry at a time, fade as focus moves. */
+@keyframes minutes-ai-focus {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.minutes-ai-focus { animation: minutes-ai-focus 0.22s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .minutes-card-in-next, .minutes-card-in-prev, .minutes-card-out-next, .minutes-card-out-prev {
+    animation-duration: 1ms;
+  }
+  .minutes-ai-focus { animation-duration: 1ms; }
+}
+
+/* The Quality Review word highlight (::highlight(qr-fix)) is not here on purpose:
+   lightningcss warns on that pseudo-element at every parse. It is installed at
+   runtime by src/lib/quality-review-highlight.ts. */
+
+/* BoardDrive page loaders — flat (2s loop) and 3D (slower, deliberately calm 2.8s float). */
+
+/* BoardDriveFlatLoader (src/components/boarddrive-flat-loader.tsx). The chunky
+   small-icon folder: the three window buttons light up red → yellow → green
+   like loading dots (0.2s apart), hold together for a beat, then go dark in
+   the same order, while the whole folder bobs gently over a soft shadow.
+
+   Same rule as BoardDriveLoader: no CSS transforms on SVG *descendants* (they
+   die under dialogs that centre with translate(-50%, -50%)). The bob is on the
+   HTML wrapper span, the button "pop" is SMIL on the circles' r, and only the
+   button fades are CSS opacity. */
+.bd-flat-loader {
+  position: relative;
+  display: inline-block;
+  /* room under the folder for the shadow, so the bob never overlaps text below */
+  padding-bottom: 6%;
+}
+.bd-flat-loader-bob {
+  display: block;
+  animation: bd-flat-loader-bob 2s ease-in-out infinite;
+}
+.bd-flat-loader-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.bd-flat-loader-shadow {
+  position: absolute;
+  left: 18%;
+  bottom: 1%;
+  width: 64%;
+  height: 5%;
+  border-radius: 9999px;
+  background: var(--primary-900, #1a365d);
+  opacity: 0.16;
+  animation: bd-flat-loader-shadow 2s ease-in-out infinite;
+}
+/* Dim "off" state is the keyframes' end value, so the gap before each delay
+   and the tail of each cycle match and the loop has no seam. */
+.bd-flat-loader-dot {
+  opacity: 0.28;
+  animation: bd-flat-loader-dot 2s ease-in-out infinite;
+}
+.bd-flat-loader-dot:nth-of-type(2) { animation-delay: 0.2s; }
+.bd-flat-loader-dot:nth-of-type(3) { animation-delay: 0.4s; }
+
+@keyframes bd-flat-loader-dot {
+  0%   { opacity: 0.28; }
+  10%  { opacity: 1; }
+  45%  { opacity: 1; }
+  60%  { opacity: 0.28; }
+  100% { opacity: 0.28; }
+}
+@keyframes bd-flat-loader-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7%); }
+}
+@keyframes bd-flat-loader-shadow {
+  0%, 100% { transform: scaleX(1);    opacity: 0.16; }
+  50%      { transform: scaleX(0.78); opacity: 0.08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Opacity is vestibular-safe, travel is not: park the folder, keep the
+     buttons counting. (The component also drops the SMIL pop.) */
+  .bd-flat-loader-bob,
+  .bd-flat-loader-shadow {
+    animation: none;
+  }
+}
+
+/* BoardDrive3DLoader (src/components/boarddrive-3d-loader.tsx). The matte 3D
+   folder character floats: a slow 2.8s rise and settle of 5% of its height on
+   sine easing, rocking ±1.25° as it goes, over a ground shadow that tightens
+   and fades as it lifts and spreads back as it settles. No hops, no squash —
+   this one is meant to be calm.
+
+   Everything is an HTML box (img + divs), so plain CSS transforms are safe
+   here even inside translate-centred dialogs. Sizes are percentages of the
+   root; the component only sets the root's width/height:
+     root height = image height × 1.12 → 5% float + shadow room.
+   translateY(-5%) resolves against the float box itself (= the image), so
+   the float scales with `size`.
+
+   cubic-bezier(0.37, 0, 0.63, 1) is easeInOutSine. With 0% and 100% equal and
+   the same curve on both halves, velocity is zero at each turn, so the loop
+   has no seam. */
+.bd-float3d {
+  position: relative;
+  display: inline-block;
+}
+.bd-float3d-shadow {
+  position: absolute;
+  left: 18%;
+  bottom: 0;
+  width: 62%;
+  height: 6%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(26, 54, 93, 0.3), rgba(26, 54, 93, 0));
+  animation: bd-float3d-shadow 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.bd-float3d-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* folder's bottom edge sits just above the shadow's centre line at rest */
+  bottom: 3%;
+  transform-origin: 50% 100%;
+  animation: bd-float3d-float 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.bd-float3d-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@keyframes bd-float3d-float {
+  0%, 100% { transform: translateY(0) rotate(-1.25deg); }
+  50%      { transform: translateY(-5%) rotate(1.25deg); }
+}
+@keyframes bd-float3d-shadow {
+  0%, 100% { transform: scale(1, 1);       opacity: 1; }
+  50%      { transform: scale(0.84, 0.9);  opacity: 0.62; }
+}
+@keyframes bd-float3d-breathe {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No travel or rotation: the character rests on its shadow and breathes
+     on opacity only, on the same 2.8s sine. */
+  .bd-float3d-shadow {
+    animation: none;
+  }
+  .bd-float3d-body {
+    animation: bd-float3d-breathe 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+}
+
+/* BoardDrive3DLoader variant="wide". The same floating character on a long
+   track: it glides left → right → left across most of the width in one 7.2s
+   round trip (sine ease-in-out each way), bobs six times per trip (three per
+   one-way lap, 1.2s each, 4.5% of its height), and leans ±2.5° into its direction of travel. The image is
+   never mirrored, so the face always reads.
+
+   Layers, outermost first — each owns one motion so nothing fights:
+     .bd-float3d-track   the full-width box (width from the component)
+     .bd-float3d-rail    inset by half the character + a margin on each side
+                         (inline, px), so the centre travels
+                         trackWidth − size − 2·margin and nothing clips at
+                         the turnarounds at any width. Set so `left: 0% → 100%` below needs no JS
+                         measurement and no custom property in a keyframe
+                         (the .bd-hop-* note on why: don't reintroduce it)
+     .bd-float3d-glider  travels on `left`; margin-left −size/2 (inline)
+       .bd-float3d-shadow  rides along under it, breathing on the float
+       .bd-float3d-lean    rotates about its bottom centre
+         .bd-float3d-bob   vertical float only (no rock — the lean is the tilt)
+
+   Seam-free by construction: the round trip is exactly 6 bobs; travel is
+   eased to zero velocity at both ends; the lean follows sin(2πt) — it is
+   steepest at the turnarounds and zero there, so it eases through zero as the
+   glide reverses — using easeOutSine up to each peak and easeInSine back,
+   which together trace a sine wave exactly. */
+.bd-float3d-track {
+  position: relative;
+  display: block;
+}
+.bd-float3d-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.bd-float3d-glider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  animation: bd-float3d-glide 7.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.bd-float3d-lean {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3%;
+  transform-origin: 50% 100%;
+  animation: bd-float3d-lean 7.2s infinite;
+}
+.bd-float3d-bob {
+  animation: bd-float3d-bob 1.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+/* The shadow breathes on the wide bob's 1.2s, not the square float's 2.8s. */
+.bd-float3d-glider .bd-float3d-shadow {
+  animation-duration: 1.2s;
+}
+
+@keyframes bd-float3d-glide {
+  0%, 100% { left: 0%; }
+  50%      { left: 100%; }
+}
+@keyframes bd-float3d-lean {
+  0%   { transform: rotate(0deg);    animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); }
+  25%  { transform: rotate(2.5deg);  animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0); }
+  50%  { transform: rotate(0deg);    animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); }
+  75%  { transform: rotate(-2.5deg); animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes bd-float3d-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4.5%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Parked in the middle of the track, fading only. */
+  .bd-float3d-glider {
+    left: 50%;
+    animation: none;
+  }
+  .bd-float3d-lean,
+  .bd-float3d-glider .bd-float3d-shadow {
+    animation: none;
+  }
+  .bd-float3d-bob {
+    animation: bd-float3d-breathe 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+}
+
+/* Window-button lights for the 3D loader (both variants). The PNG's three
+   buttons count like the flat loader's: all dim, then red → yellow → green
+   light 10% of the cycle apart, hold together, and go dark in the same order.
+
+   Each light is a box laid exactly over one painted button (body incl. its
+   side wall; % of the 887×834 PNG, measured off boarddrive-folder-3d.png —
+   re-measure if the art changes). It sits inside the same element as the
+   <img> (.bd-float3d-body / .bd-float3d-bob), so it rides the float, rock and
+   lean with the art and cannot drift off it. Two layers per button:
+     -dim   a navy disc at 60% → the "off" button reads dark and desaturated
+     -glow  2× the button: a soft white highlight on the top face plus a
+            coloured halo that starts at the button's rim — the 3D "lit" look
+   Only opacity animates. Square: 2.8s (= one float). Wide: 2.4s (= two
+   1.2s bobs, three per 7.2s lap). The dim/off state is each keyframe's end
+   value, so the wait before each delay matches the cycle's tail — no seam. */
+.bd-float3d-bob {
+  position: relative;
+}
+.bd-float3d-btn {
+  position: absolute;
+  pointer-events: none;
+}
+.bd-float3d-btn-r { left: 19.05%; top: 10.55%; width: 7.44%; height: 8.03%; --bd-btn-rgb: 236, 75, 72; }
+.bd-float3d-btn-y { left: 29.88%; top: 10.19%; width: 7.33%; height: 8.03%; --bd-btn-rgb: 245, 189, 46; }
+.bd-float3d-btn-g { left: 40.59%; top: 9.83%;  width: 6.88%; height: 7.79%; --bd-btn-rgb: 53, 168, 83; }
+.bd-float3d-btn-dim,
+.bd-float3d-btn-glow {
+  position: absolute;
+  border-radius: 50%;
+  animation-duration: 2.8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.bd-float3d-btn-dim {
+  inset: 0;
+  background: #1c2643;
+  opacity: 0.6;
+  animation-name: bd-float3d-btn-dim;
+}
+.bd-float3d-btn-glow {
+  inset: -50%;
+  background:
+    radial-gradient(circle at 53% 46%, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0.2) 8%, rgba(255, 255, 255, 0) 17%),
+    radial-gradient(closest-side, rgba(var(--bd-btn-rgb), 0) 44%, rgba(var(--bd-btn-rgb), 0.5) 50%, rgba(var(--bd-btn-rgb), 0.16) 68%, rgba(var(--bd-btn-rgb), 0) 100%);
+  opacity: 0;
+  animation-name: bd-float3d-btn-glow;
+}
+.bd-float3d-btn-y > * { animation-delay: 0.28s; }
+.bd-float3d-btn-g > * { animation-delay: 0.56s; }
+/* Wide: retime to the 1.2s bob so the 7.2s lap holds exactly three cycles. */
+.bd-float3d-bob .bd-float3d-btn > * { animation-duration: 2.4s; }
+.bd-float3d-bob .bd-float3d-btn-y > * { animation-delay: 0.24s; }
+.bd-float3d-bob .bd-float3d-btn-g > * { animation-delay: 0.48s; }
+
+@keyframes bd-float3d-btn-dim {
+  0%   { opacity: 0.6; }
+  10%  { opacity: 0; }
+  45%  { opacity: 0; }
+  60%  { opacity: 0.6; }
+  100% { opacity: 0.6; }
+}
+@keyframes bd-float3d-btn-glow {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  45%  { opacity: 1; }
+  60%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+/* prefers-reduced-motion: the lights keep cycling — opacity only, the same
+   trade the flat loader and BoardDriveLoader make. */
+
+/* ── Document viewer (src/components/pdf-viewer.tsx) ──────────────────────
+   pdf.js draws each page with a 9px transparent border; swap it for a margin
+   and a soft shadow so pages read as paper on the app's surface colour.
+   pdf.js's own forced-colors rules (a visible page border) are left alone. */
+@media not all and (forced-colors: active) {
+  .bd-pdf-scroll {
+    --page-margin: 0 auto 14px;
+    --page-border: none;
+  }
+  .bd-pdf-scroll .pdfViewer {
+    padding-top: 14px;
+  }
+  .bd-pdf-scroll .pdfViewer .page {
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+}

@@ -1,0 +1,44 @@
+name: CI (email-intake)
+
+# services/email-intake is the Cloudflare Email Worker for Email to Agenda. Its
+# tests import the app's signature verifier (src/lib/agenda-intake/signature.ts),
+# so a change there runs this too. The app-side contract test against
+# fixtures/delivery.json runs in ci.yml.
+#
+# Path-filtered so app-only PRs do not pay for it. If a status check is ever
+# made required, do not require this one: a workflow skipped by `paths` never
+# reports, and the PR would wait on it forever.
+on:
+  pull_request:
+    paths:
+      - "services/email-intake/**"
+      - "src/lib/agenda-intake/signature.ts"
+      - ".github/workflows/ci-email-intake.yml"
+  push:
+    branches: [main]
+    paths:
+      - "services/email-intake/**"
+      - "src/lib/agenda-intake/signature.ts"
+      - ".github/workflows/ci-email-intake.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-email-intake-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  email-intake:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/email-intake
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: services/email-intake/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

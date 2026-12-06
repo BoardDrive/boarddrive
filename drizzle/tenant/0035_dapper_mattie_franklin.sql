@@ -1,0 +1,1 @@
+ALTER TABLE "meetings" ADD COLUMN IF NOT EXISTS "phone_briefing_visible_to_board" boolean DEFAULT true NOT NULL;

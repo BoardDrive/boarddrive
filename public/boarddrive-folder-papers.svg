@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="118 66 872 872" role="img" aria-label="BoardDrive folder">
+  <defs>
+    <clipPath id="bdp-outline"><path d="M138 -100H1100V792.2L209.4 910.6C170.1 915.8 138 892.2 138 858.1Z"/></clipPath>
+    <clipPath id="bdp-back-clip"><path d="M138 960V168.6C138 129 170.4 95.3 210 93.7L470 83.4C500 83 515 92 530 108L556 142C568 160 578 174 602 174L815 162.6C843.6 161.4 867 184 867 212.6V760L138 960Z"/></clipPath>
+    <clipPath id="bdp-inside"><path transform="translate(20 12)" d="M138 960V168.6C138 129 170.4 95.3 210 93.7L470 83.4C500 83 515 92 530 108L556 142C568 160 578 174 602 174L815 162.6C843.6 161.4 867 184 867 212.6V760L138 960Z"/></clipPath>
+    <clipPath id="bdp-face-clip"><path d="M248.5 463.5C253 438.6 277.2 416.5 302.4 414.3L911.2 362.7C938.6 360.4 957 380.6 952.2 407.7L886.5 774.5C881.8 800.4 856.6 824.6 830.4 828.1L167.8 917.2C167.8 917.2 167.8 917.2 167.8 917.2Z"/></clipPath>
+    <linearGradient id="bdp-rim" x1="0" y1="86" x2="0" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a7e9e"/><stop offset=".25" stop-color="#3f5576"/><stop offset="1" stop-color="#33496a"/>
+    </linearGradient>
+    <linearGradient id="bdp-back" x1="0" y1="100" x2="0" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#223755"/><stop offset=".3" stop-color="#1a2f4d"/><stop offset=".55" stop-color="#0c1f3a"/><stop offset="1" stop-color="#03132a"/>
+    </linearGradient>
+    <linearGradient id="bdp-frim" x1="0" y1="345.5" x2="0" y2="917.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5f79a0"/><stop offset=".15" stop-color="#4a648c"/><stop offset="1" stop-color="#3d577e"/>
+    </linearGradient>
+    <linearGradient id="bdp-face" x1="0" y1="345.5" x2="0" y2="917.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#273e62"/><stop offset=".5" stop-color="#1f3658"/><stop offset="1" stop-color="#1b3254"/>
+    </linearGradient>
+    <linearGradient id="bdp-base" x1="513.6" y1="829.8" x2="518.9" y2="869.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050f22" stop-opacity="0"/><stop offset="1" stop-color="#050f22" stop-opacity=".6"/>
+    </linearGradient>
+    <filter id="bdp-soft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="bdp-btn-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <linearGradient id="bdp-bevel" x1=".1" y1=".05" x2=".65" y2=".7"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bdp-face0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f83d42"/><stop offset="1" stop-color="#ef2a30"/></linearGradient>
+    <linearGradient id="bdp-face1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbb30"/><stop offset="1" stop-color="#fbaf1e"/></linearGradient>
+    <linearGradient id="bdp-face2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38ab59"/><stop offset="1" stop-color="#2c9e4e"/></linearGradient>
+    <clipPath id="bdp-sheets"><path d="M237 305C237 292.9 246.9 282.4 259 281.7L804 248.3C816.1 247.6 826 256.9 826 269L826 700C826 700 826 700 826 700L237 700C237 700 237 700 237 700Z"/><path d="M218 337C218 324.9 227.9 314.3 239.9 313.5L836.1 271.5C848.1 270.7 858 279.9 858 292L858 700C858 700 858 700 858 700L218 700C218 700 218 700 218 700Z"/><path d="M256 368C256 355.9 265.9 345.2 277.9 344.3L862.1 297.7C874.1 296.8 884 305.9 884 318L884 700C884 700 884 700 884 700L256 700C256 700 256 700 256 700Z"/></clipPath>
+    <linearGradient id="bdp-pa" x1="0" y1="250" x2="0" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f5f5f7"/><stop offset="1" stop-color="#d9dbe1"/></linearGradient>
+    <linearGradient id="bdp-pb" x1="0" y1="290" x2="0" y2="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f3f3f5"/><stop offset=".25" stop-color="#ebebee"/><stop offset=".5" stop-color="#dfe0e3"/><stop offset=".65" stop-color="#cccdd1"/><stop offset="1" stop-color="#b9bcc3"/></linearGradient>
+    <linearGradient id="bdp-pc" x1="0" y1="296" x2="0" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#80cefc"/><stop offset=".6" stop-color="#69bcf2"/><stop offset="1" stop-color="#4f9fd6"/></linearGradient>
+  </defs>
+  <g clip-path="url(#bdp-outline)">
+    <path fill="url(#bdp-rim)" d="M138 960V168.6C138 129 170.4 95.3 210 93.7L470 83.4C500 83 515 92 530 108L556 142C568 160 578 174 602 174L815 162.6C843.6 161.4 867 184 867 212.6V760L138 960Z"/>
+    <g clip-path="url(#bdp-back-clip)">
+      <path fill="url(#bdp-back)" clip-path="url(#bdp-inside)" d="M138 960V168.6C138 129 170.4 95.3 210 93.7L470 83.4C500 83 515 92 530 108L556 142C568 160 578 174 602 174L815 162.6C843.6 161.4 867 184 867 212.6V760L138 960Z"/>
+    <path fill="#050f20" opacity=".55" filter="url(#bdp-soft)" transform="translate(-14 4)" clip-path="url(#bdp-inside)" d="M218 337C218 324.9 227.9 314.3 239.9 313.5L836.1 271.5C848.1 270.7 858 279.9 858 292L858 700C858 700 858 700 858 700L218 700C218 700 218 700 218 700Z"/>
+      <path d="M226.5 460.6C231 430.1 259.7 403.1 290.4 400.6L905.2 350.1C935.9 347.6 956.7 370.3 951.4 400.7L886.2 774.4C881.7 800.4 856.6 824.5 830.4 828L159.8 917.2C159.8 917.2 159.8 917.2 159.8 917.2Z" transform="translate(-4 -8)" fill="#000814" opacity=".6" filter="url(#bdp-soft)" clip-path="url(#bdp-inside)"/>
+    </g>
+    <path fill="url(#bdp-pa)" d="M237 305C237 292.9 246.9 282.4 259 281.7L804 248.3C816.1 247.6 826 256.9 826 269L826 700C826 700 826 700 826 700L237 700C237 700 237 700 237 700Z"/>
+    <path fill="url(#bdp-pb)" stroke="#ffffff" stroke-width="3" d="M218 337C218 324.9 227.9 314.3 239.9 313.5L836.1 271.5C848.1 270.7 858 279.9 858 292L858 700C858 700 858 700 858 700L218 700C218 700 218 700 218 700Z"/>
+    <path fill="#a2a4aa" transform="translate(-3 1)" d="M239 330C239 317.9 248.9 307.3 260.9 306.5L830.1 266.5C842.1 265.7 852 274.9 852 287L852 700C852 700 852 700 852 700L239 700C239 700 239 700 239 700Z"/>
+    <path fill="url(#bdp-pb)" d="M239 330C239 317.9 248.9 307.3 260.9 306.5L830.1 266.5C842.1 265.7 852 274.9 852 287L852 700C852 700 852 700 852 700L239 700C239 700 239 700 239 700Z"/>
+    <g clip-path="url(#bdp-sheets)">
+      <path fill="#22303f" opacity=".5" filter="url(#bdp-soft)" transform="translate(-8 4)" d="M256 368C256 355.9 265.9 345.2 277.9 344.3L862.1 297.7C874.1 296.8 884 305.9 884 318L884 700C884 700 884 700 884 700L256 700C256 700 256 700 256 700Z"/>
+    </g>
+    <path fill="url(#bdp-pc)" stroke="#bdeeff" stroke-width="3" d="M256 368C256 355.9 265.9 345.2 277.9 344.3L862.1 297.7C874.1 296.8 884 305.9 884 318L884 700C884 700 884 700 884 700L256 700C256 700 256 700 256 700Z"/>
+    <g clip-path="url(#bdp-sheets)">
+      <path d="M226.5 460.6C231 430.1 259.7 403.1 290.4 400.6L905.2 350.1C935.9 347.6 956.7 370.3 951.4 400.7L886.2 774.4C881.7 800.4 856.6 824.5 830.4 828L159.8 917.2C159.8 917.2 159.8 917.2 159.8 917.2Z" transform="translate(-4 -8)" fill="#000814" opacity=".35" filter="url(#bdp-soft)"/>
+    </g>
+    <circle cx="250" cy="207" r="34" fill="#030b18" opacity=".6" filter="url(#bdp-btn-shadow)"/>
+    <circle cx="251" cy="201" r="34" fill="#b5151b"/>
+    <circle cx="254" cy="196" r="34" fill="url(#bdp-face0)"/>
+    <circle cx="254" cy="196" r="32.2" fill="none" stroke="url(#bdp-bevel)" stroke-width="3.6"/>
+    <circle cx="355" cy="202.8" r="34" fill="#030b18" opacity=".6" filter="url(#bdp-btn-shadow)"/>
+    <circle cx="356" cy="196.8" r="34" fill="#cf8209"/>
+    <circle cx="359" cy="191.8" r="34" fill="url(#bdp-face1)"/>
+    <circle cx="359" cy="191.8" r="32.2" fill="none" stroke="url(#bdp-bevel)" stroke-width="3.6"/>
+    <circle cx="460" cy="198.6" r="34" fill="#030b18" opacity=".6" filter="url(#bdp-btn-shadow)"/>
+    <circle cx="461" cy="192.6" r="34" fill="#1a7637"/>
+    <circle cx="464" cy="187.6" r="34" fill="url(#bdp-face2)"/>
+    <circle cx="464" cy="187.6" r="32.2" fill="none" stroke="url(#bdp-bevel)" stroke-width="3.6"/>
+    <path fill="url(#bdp-frim)" d="M226.5 460.6C231 430.1 259.7 403.1 290.4 400.6L905.2 350.1C935.9 347.6 956.7 370.3 951.4 400.7L886.2 774.4C881.7 800.4 856.6 824.5 830.4 828L159.8 917.2C159.8 917.2 159.8 917.2 159.8 917.2Z"/>
+    <path fill="url(#bdp-face)" d="M248.5 463.5C253 438.6 277.2 416.5 302.4 414.3L911.2 362.7C938.6 360.4 957 380.6 952.2 407.7L886.5 774.5C881.8 800.4 856.6 824.6 830.4 828.1L167.8 917.2C167.8 917.2 167.8 917.2 167.8 917.2Z"/>
+    <path fill="url(#bdp-base)" clip-path="url(#bdp-face-clip)" d="M226.5 460.6C231 430.1 259.7 403.1 290.4 400.6L905.2 350.1C935.9 347.6 956.7 370.3 951.4 400.7L886.2 774.4C881.7 800.4 856.6 824.5 830.4 828L159.8 917.2C159.8 917.2 159.8 917.2 159.8 917.2Z"/>
+  </g>
+</svg>

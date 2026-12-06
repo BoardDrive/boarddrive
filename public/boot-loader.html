@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  The instant loading screen, served by the service worker (public/sw.js) from
+  the browser's own cache when a returning visitor opens a district page. It
+  shows before any server is contacted, so a cold server or a sleeping database
+  delays the page behind it but never the first paint.
+
+  It looks exactly like AppBootLoader (src/components/app-boot-loader.tsx), which
+  the real page streams first, so the hand-off from this page to the real one
+  reads as the same screen continuing. Keep the two in step: same mark, same
+  size, same bar, same background (--surface in globals.css).
+
+  Once a frame has painted, it re-requests the same URL with __bd_boot=1, which
+  the service worker never intercepts, so this can never loop. The browser keeps
+  this page on screen, animating, until the real page commits. The real page
+  strips the parameter from the address bar (BootParamCleanup).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>BoardDrive</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #f7fafc; }
+      /* The scrollbar exactly as globals.css styles it for the real page. The
+         real page reserves the scrollbar's space (scrollbar-gutter) and styles
+         the bar 18px wide, which also turns overlay scrollbars into classic
+         ones on macOS. Unless this page matches all of it, the centred mark
+         jumps sideways when the real page takes over: ~9px on a Mac, ~1.5px
+         on Windows. Keep in step with the `html`, `*` and ::-webkit-scrollbar
+         rules in src/app/globals.css. */
+      html { scrollbar-gutter: stable; }
+      * { scrollbar-width: auto; scrollbar-color: #c4c7ca #f7fafc; }
+      ::-webkit-scrollbar { width: 18px; height: 18px; }
+      ::-webkit-scrollbar-track { background: #f7fafc; }
+      ::-webkit-scrollbar-thumb { background: #c4c7ca; border-radius: 9px; border: 3px solid #f7fafc; }
+      .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+      .col { display: flex; flex-direction: column; align-items: center; }
+      /* Spacing matches AppBootLoader: mt-3 under the mark, mt-5 above the bar. */
+      .wordmark { display: block; width: 160px; height: auto; margin-top: 12px; }
+      .bar { margin-top: 20px; }
+      /* height:auto, or the height attribute below wins and the mark renders
+         1090px tall, pushing itself and the bar off screen. */
+      .logo { display: block; width: 96px; height: auto; aspect-ratio: 872 / 1090; }
+      .bar { position: relative; width: 160px; height: 4px; overflow: hidden; border-radius: 9999px; background: #d0dff5; }
+      .fill { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; background: #2d4a7a; animation: sweep 1.4s ease-in-out infinite; }
+      @keyframes sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @keyframes breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .fill { width: 100%; transform: none; animation: breathe 2s ease-in-out infinite; }
+      }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" role="status" aria-busy="true" aria-label="Loading">
+      <span class="sr-only">Loading…</span>
+      <div class="col">
+        <img class="logo" src="/boarddrive-thinking-bounce.svg?boot=1" alt="" width="872" height="1090" />
+        <img class="wordmark" src="/boarddrive-wordmark-text.svg?boot=1" alt="" width="160" height="15" />
+        <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var gone = false;
+        function go() {
+          if (gone) return;
+          gone = true;
+          try {
+            var u = new URL(location.href);
+            u.searchParams.set("__bd_boot", "1");
+            location.replace(u.href);
+          } catch (e) {
+            // Never a plain reload: that would ask the service worker for this
+            // page again. The parameter is what lets the request through.
+            var h = location.hash, base = location.href.slice(0, location.href.length - h.length);
+            location.replace(base + (location.search ? "&" : "?") + "__bd_boot=1" + h);
+          }
+        }
+        // After a frame has painted, so the loader is on screen before the
+        // browser starts the real navigation and holds this page while it waits.
+        requestAnimationFrame(function () { requestAnimationFrame(go); });
+        // A hidden tab runs no animation frames; do not wait on them.
+        setTimeout(go, 150);
+      })();
+    </script>
+  </body>
+</html>

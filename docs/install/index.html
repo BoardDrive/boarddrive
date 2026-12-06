@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page loads nothing and sends nothing: no network access at all. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>BoardDrive install values</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1b2433; --muted: #5a6577;
+    --border: #dde2ea; --primary: #1a365d; --primary-text: #ffffff;
+    --code-bg: #f0f3f7; --warn-bg: #fff6e5; --warn-border: #f0c36d; --ok: #1f7a4d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10151d; --card: #18202b; --text: #e6ebf2; --muted: #9aa6b8;
+      --border: #2a3545; --primary: #8fb3e8; --primary-text: #0f1620;
+      --code-bg: #0f1620; --warn-bg: #2b2414; --warn-border: #7a5d1e; --ok: #5fcf96;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 1rem; margin: 0 0 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .card p { margin: 0 0 12px; color: var(--muted); }
+  .row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+  output {
+    flex: 1 1 320px; min-width: 0; padding: 10px 12px; border-radius: 8px;
+    background: var(--code-bg); border: 1px solid var(--border);
+    font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere; user-select: all;
+  }
+  button {
+    font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px;
+    padding: 10px 18px; border: 1px solid var(--primary);
+    background: var(--primary); color: var(--primary-text);
+  }
+  button.secondary { background: transparent; color: var(--primary); }
+  button:focus-visible { outline: 3px solid var(--warn-border); outline-offset: 2px; }
+  .status { min-height: 1.5em; margin: 8px 0 0; font-size: 0.9rem; color: var(--ok); }
+  .note { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+  .warn {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 8px;
+    padding: 10px 12px; margin: 12px 0 0; color: var(--text);
+  }
+  ol { padding-left: 1.3em; margin: 0; }
+  li { margin: 4px 0; }
+  .foot { color: var(--muted); font-size: 0.9rem; margin-top: 28px; }
+  a { color: var(--primary); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your BoardDrive install values</h1>
+  <p class="lead">
+    For Step 2 of the <a href="https://github.com/boarddrive/boarddrive/blob/main/docs/install-on-vercel.md">install guide</a>.
+    Copy each value below into the box with the same name on Vercel's page.
+    These values are made here in your browser and are not sent anywhere.
+  </p>
+  <p class="lead">
+    Only one needs saving: <strong>TENANT_DB_CRED_KEY</strong>, in your password manager. Click
+    <strong>New</strong> for a different value any time before you deploy; after that, keep the ones you used.
+  </p>
+
+  <noscript><p class="warn">This page needs JavaScript to make your values. Turn it on and reload.</p></noscript>
+
+  <section class="card" aria-labelledby="auth-h">
+    <h2 id="auth-h">AUTH_SECRET</h2>
+    <p>Keeps people signed in securely.</p>
+    <div class="row">
+      <output id="auth" aria-label="AUTH_SECRET value"></output>
+      <button type="button" data-copy="auth">Copy</button>
+      <button type="button" class="secondary" data-new="auth" aria-label="Make a new AUTH_SECRET">New</button>
+    </div>
+    <p class="status" id="auth-status" role="status" aria-live="polite"></p>
+    <p class="note">You don't need to save this one. If it's ever lost, make a new one and redeploy: nothing is lost, everyone just signs in again.</p>
+  </section>
+
+  <section class="card" aria-labelledby="key-h">
+    <h2 id="key-h">TENANT_DB_CRED_KEY</h2>
+    <p>Locks the database connection and file-storage keys that BoardDrive stores.</p>
+    <div class="row">
+      <output id="key" aria-label="TENANT_DB_CRED_KEY value"></output>
+      <button type="button" data-copy="key">Copy</button>
+      <button type="button" class="secondary" data-new="key" aria-label="Make a new TENANT_DB_CRED_KEY">New</button>
+    </div>
+    <p class="status" id="key-status" role="status" aria-live="polite"></p>
+    <p class="warn">
+      <strong>Save this one in your password manager.</strong> If it is lost, your installation cannot be
+      recovered without restoring the database. Don't change it after you deploy: a running install
+      can't read its own data with a different key.
+    </p>
+  </section>
+
+  <section class="card" aria-labelledby="you-h">
+    <h2 id="you-h" style="font-family:inherit">The other two boxes</h2>
+    <ol>
+      <li><code>PLATFORM_ADMIN_EMAIL</code>: your email address.</li>
+      <li><code>PLATFORM_ADMIN_PASSWORD</code>: a setup password you choose, 12 characters or more.
+        You will type it once to create your district. Keep it in your password manager.</li>
+    </ol>
+  </section>
+
+
+  <p class="foot">
+    Each value is 32 random bytes from your browser's secure random number generator
+    (<code>crypto.getRandomValues</code>). This page makes no network requests; you can
+    <a href="https://github.com/boarddrive/boarddrive/blob/main/docs/install/index.html">read its source</a>.
+  </p>
+</main>
+<script>
+  (function () {
+    function randomBytes(n) {
+      var b = new Uint8Array(n);
+      crypto.getRandomValues(b);
+      return b;
+    }
+    function base64(bytes) {
+      var s = "";
+      for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s);
+    }
+    // Standard base64 of 32 bytes for the encryption key (the format the app
+    // decodes first); URL-safe base64 for the session secret.
+    var MAKE = {
+      key: function () { return base64(randomBytes(32)); },
+      auth: function () {
+        return base64(randomBytes(32)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+    };
+    function make(id, announce) {
+      document.getElementById(id).textContent = MAKE[id]();
+      document.getElementById(id + "-status").textContent = announce ? "New value made. Copy it again." : "";
+    }
+    function copy(id) {
+      var text = document.getElementById(id).textContent;
+      var status = document.getElementById(id + "-status");
+      function done() { status.textContent = "Copied. Paste it into the " + (id === "key" ? "TENANT_DB_CRED_KEY" : "AUTH_SECRET") + " box."; }
+      function fallback() {
+        var range = document.createRange();
+        range.selectNodeContents(document.getElementById(id));
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(range);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        status.textContent = ok ? "" : "Selected. Press Ctrl+C (or ⌘C) to copy.";
+        if (ok) done();
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    }
+    document.querySelectorAll("button[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () { copy(b.getAttribute("data-copy")); });
+    });
+    document.querySelectorAll("button[data-new]").forEach(function (b) {
+      b.addEventListener("click", function () { make(b.getAttribute("data-new"), true); });
+    });
+    make("auth", false);
+    make("key", false);
+  })();
+</script>
+</body>
+</html>

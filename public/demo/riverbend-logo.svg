@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Riverbend Community School District">
+  <defs>
+    <linearGradient id="rb-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ecae6"/>
+      <stop offset="100%" stop-color="#6bb8d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="20" fill="url(#rb-shield)"/>
+  <path
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="3"
+    stroke-linecap="round"
+    opacity="0.9"
+    d="M24 78c12-10 28-10 40 0s28 10 40 0"
+  />
+  <path
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    opacity="0.65"
+    d="M30 88c10-6 22-6 34 0s24 6 34 0"
+  />
+  <text
+    x="64"
+    y="58"
+    text-anchor="middle"
+    fill="#1a6b8a"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="44"
+    font-weight="700"
+  >R</text>
+  <text
+    x="64"
+    y="76"
+    text-anchor="middle"
+    fill="#1a6b8a"
+    font-family="system-ui, sans-serif"
+    font-size="11"
+    font-weight="600"
+    letter-spacing="0.12em"
+    opacity="0.85"
+  >RIVERBEND</text>
+</svg>

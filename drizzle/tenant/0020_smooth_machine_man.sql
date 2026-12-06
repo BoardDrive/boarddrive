@@ -1,0 +1,1 @@
+CREATE INDEX "minutes_files_meeting_id_idx" ON "minutes_files" USING btree ("meeting_id");

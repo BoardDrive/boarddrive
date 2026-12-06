@@ -1,0 +1,1 @@
+ALTER TABLE "item_minutes" ADD COLUMN IF NOT EXISTS "skipped" boolean DEFAULT false NOT NULL;

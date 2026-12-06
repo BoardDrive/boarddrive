@@ -1,0 +1,1 @@
+ALTER TYPE "public"."agenda_item_review_kind" ADD VALUE IF NOT EXISTS 'QUESTIONS';

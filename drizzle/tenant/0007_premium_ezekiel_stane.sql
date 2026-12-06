@@ -1,0 +1,1 @@
+ALTER TABLE "meetings" ADD COLUMN IF NOT EXISTS "published_agenda_drive_id" text;

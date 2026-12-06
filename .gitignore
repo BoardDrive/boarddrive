@@ -1,0 +1,109 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+3
+# AI code reviews
+/AI_REVIEWS
+
+# GCP service account keys
+*.json
+!tsconfig*.json
+!package*.json
+!drizzle/control/meta/*.json
+!drizzle/tenant/meta/*.json
+!vercel.json
+!components.json
+!knip.json
+# The email Worker/route contract fixture — see services/email-intake/README.md
+!services/email-intake/fixtures/delivery.json
+# Railway build/healthcheck config for the MCP service — no credentials in it.
+!services/mcp-server/railway.json
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.swc/
+/out/
+.swc/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# wrangler local dev state/cache
+.wrangler/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# claude
+.claude/settings.local.json
+.claude/worktrees/
+
+# demo video artifacts (regenerated locally — do not ship to GitHub)
+videos/
+public/help/demo-videos/
+
+# security audit
+SECURITY-AUDIT.md
+.gstack/
+
+# local secrets
+.secrets/
+
+# screenshots and mockups used only for debugging/chat, not shipped
+docs/screenshots/
+mockup-*.html
+public/pdf.worker.min.mjs
+
+# local database backups
+backup-*.sql
+
+# LITE: generated publish artifacts. Releasing a fixture meeting while running
+# locally writes _published/agenda.pdf next to it — output, not source.
+src/lite/fixtures/**/_published/
+
+# Local screenshot output (not part of the app)
+.screenshots/
+
+# Guide videos live in the public help Blob store (help/videos.json);
+# the local copies are build outputs for scripts/local/_upload-help-videos.ts.
+help/articles/*/*.mp4
+# ...and their addresses ARE source: the app imports this (src/lib/help/guides.ts).
+!help/videos.json
+
+# PII name-detection eval: downloaded SSA/Census files and generated output
+/scripts/pii-eval/data/
+/scripts/pii-eval/out/
+/scripts/sensitivity-eval/data/
+/scripts/sensitivity-eval/out/
+
+# In-process name-detection model, downloaded by scripts/fetch-ner-model.mjs
+/models/

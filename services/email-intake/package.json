@@ -1,0 +1,23 @@
+{
+  "name": "email-intake",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Email Worker that turns mail sent to a district's agenda address into a signed POST to the BoardDrive app.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "postal-mime": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.156.1"
+  }
+}

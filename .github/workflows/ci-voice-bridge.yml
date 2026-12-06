@@ -1,0 +1,40 @@
+name: CI (voice-bridge)
+
+# services/voice-bridge is its own package (the phone-briefing audio relay),
+# outside the Next app's tsconfig, lint and vitest config.
+#
+# Path-filtered so app-only PRs do not pay for it. If a status check is ever
+# made required, do not require this one: a workflow skipped by `paths` never
+# reports, and the PR would wait on it forever.
+on:
+  pull_request:
+    paths:
+      - "services/voice-bridge/**"
+      - ".github/workflows/ci-voice-bridge.yml"
+  push:
+    branches: [main]
+    paths:
+      - "services/voice-bridge/**"
+      - ".github/workflows/ci-voice-bridge.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-voice-bridge-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  voice-bridge:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/voice-bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: services/voice-bridge/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

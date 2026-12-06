@@ -1,0 +1,2 @@
+ALTER TABLE "meetings" ADD COLUMN "ai_summary_visible_to_board" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "meetings" ADD COLUMN "podcast_audio_visible_to_board" boolean DEFAULT false NOT NULL;

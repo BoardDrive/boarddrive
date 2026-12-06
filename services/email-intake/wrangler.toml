@@ -1,0 +1,11 @@
+# Email Worker for Email to Agenda. See README.md for setup.
+name = "boarddrive-email-intake"
+main = "src/index.ts"
+compatibility_date = "2026-09-29"
+
+[vars]
+# The app's inbound endpoint. Change this to your deployment's origin.
+INTAKE_URL = "https://YOUR-APP-ORIGIN/api/inbound/email"
+
+# WEBHOOK_SECRET is a secret, not a var:
+#   npx wrangler secret put WEBHOOK_SECRET

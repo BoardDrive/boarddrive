@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  # The pull_request trigger was removed for a while when every PR job died in
+  # 2-6 seconds, before its first step, for a reason outside this repo (the
+  # runner never started). Pushes to main ran green again from #922 on, so it is
+  # back: a check on the PR is the only one that can stop a bad merge.
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # This repo is private on the Free plan, so no status check can be marked
+  # required -- these jobs report, they do not block. The real gates are still
+  # `next build` (which runs the typecheck itself; see next.config.ts) and
+  # review discipline.
+  #
+  # They earn their place anyway: lint and test were never part of the build at
+  # all, so a change that breaks either used to go unnoticed until someone ran
+  # them by hand.
+  #
+  # Node 22 matches the service workflows and the engines floor of current deps
+  # (sanitize-html needs >=22.12, wrangler and mixpart >=22); on 20, `npm ci`
+  # warns on every run and the suite runs on a Node its own deps do not support.
+  #
+  # One job, not three: each job is billed separately and each paid for its own
+  # `npm ci` of ~1,500 packages, which cost more than the checks themselves.
+  # Lint and test still run when an earlier check fails, so one run reports all
+  # three. The services/ packages have their own path-filtered workflows
+  # (ci-voice-bridge.yml, ci-email-intake.yml).
+  app:
+    runs-on: ubuntu-latest
+    # A real Postgres for src/lib/db/reviewer.integration.test.ts, the test that
+    # proves the platform review tool's SQL role cannot read a row of district
+    # data. Without REVIEWER_TEST_DATABASE_URL that suite skips, so this is
+    # what makes the guarantee checked on every PR rather than only by hand.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: install
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint
+      - name: Test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          REVIEWER_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: npm run test

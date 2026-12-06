@@ -1,0 +1,7 @@
+# Migration SQL is hashed byte-for-byte and the hash is stored in
+# __drizzle_migrations. A CRLF checkout therefore hashes differently from the
+# LF content that was applied, and verifyMigrations reports the migration as
+# never applied — with a message blaming the journal timestamp instead.
+# Pin these to LF so a clone's platform cannot change the hash.
+*.sql text eol=lf
+drizzle/**/_journal.json text eol=lf

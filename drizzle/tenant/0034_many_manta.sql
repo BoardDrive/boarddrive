@@ -1,0 +1,1 @@
+ALTER TABLE "minutes_finalized" ADD COLUMN IF NOT EXISTS "letterhead" jsonb;

@@ -1,0 +1,1 @@
+ALTER TABLE "meetings" ADD COLUMN IF NOT EXISTS "motions_in_notes" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="118 -100 872 1090" role="img" aria-label="BoardDrive is thinking"><defs>
+    <clipPath id="bf-outline"><path d="M138 -100H1100V792.2L209.4 910.6C170.1 915.8 138 892.2 138 858.1Z"/></clipPath>
+    <clipPath id="bf-back"><path d="M138 960V168.6C138 129 170.4 95.3 210 93.7L470 83.4C500 83 515 92 530 108L556 142C568 160 578 174 602 174L815 162.6C843.6 161.4 867 184 867 212.6V760L138 960Z"/></clipPath>
+  </defs>
+  <style>
+    .o{transform-box:fill-box}
+    @keyframes kh{0%{transform:translateY(0px);animation-timing-function:cubic-bezier(.22,.6,.36,1);}45%{transform:translateY(-140px);animation-timing-function:cubic-bezier(.64,0,.78,.4);}90%{transform:translateY(0px);animation-timing-function:linear;}100%{transform:translateY(0px);}}
+    .hop{animation:kh 1.0s infinite}
+    @keyframes ks{0%{transform:scale(1.06,0.9);}10%{transform:scale(1,1);}80%{transform:scale(1,1);}90%{transform:scale(1.08,0.88);}100%{transform:scale(1.06,0.9);}}
+    .sq{transform-origin:50% 100%;animation:ks 1.0s cubic-bezier(.45,0,.55,1) infinite}
+    @keyframes kd{0%{transform:scale(1,1);opacity:0.22;}45%{transform:scale(0.62,0.62);opacity:0.09;}90%{transform:scale(1,1);opacity:0.22;}100%{transform:scale(1,1);opacity:0.22;}}
+    .sh{transform-origin:50% 50%;animation:kd 1.0s cubic-bezier(.45,0,.55,1) infinite}
+    @media (prefers-reduced-motion:reduce){.x,.lean,.hop,.sq,.sh{animation:none!important}}
+  </style>
+  <ellipse class="o sh" cx="545" cy="942" rx="360" ry="34" fill="#1c375e" opacity=".22"/><g class="o hop"><g class="o sq"><g clip-path="url(#bf-outline)">
+    <!-- back panel: lighter rim on the tab and left edge, darker inset -->
+    <path fill="#4a6490" d="M138 960V168.6C138 129 170.4 95.3 210 93.7L470 83.4C500 83 515 92 530 108L556 142C568 160 578 174 602 174L815 162.6C843.6 161.4 867 184 867 212.6V760L138 960Z"/>
+    <path fill="#17294a" clip-path="url(#bf-back)" transform="translate(20 12)" d="M138 960V168.6C138 129 170.4 95.3 210 93.7L470 83.4C500 83 515 92 530 108L556 142C568 160 578 174 602 174L815 162.6C843.6 161.4 867 184 867 212.6V760L138 960Z"/>
+    <!-- paper stack -->
+    <path fill="#f1f3f6" d="M237 305C237 292.9 246.9 282.4 259 281.7L804 248.3C816.1 247.6 826 256.9 826 269L826 700L237 700Z"/>
+    <path fill="#d3d8e0" d="M218 337C218 324.9 227.9 314.3 239.9 313.5L836.1 271.5C848.1 270.7 858 279.9 858 292L858 700L218 700Z"/>
+    <path fill="#6dbcf1" d="M256 368C256 355.9 265.9 345.2 277.9 344.3L862.1 297.7C874.1 296.8 884 305.9 884 318L884 700L256 700Z"/>
+    <!-- window dots -->
+    <circle cx="254" cy="196" r="34" fill="#ef4b48"/>
+    <circle cx="359" cy="191.8" r="34" fill="#f5bd2e"/>
+    <circle cx="464" cy="187.6" r="34" fill="#35a853"/>
+    <!-- front flap: lighter rim, flat face -->
+    <path fill="#5d78a3" d="M226.5 460.6C231 430.1 259.7 403.1 290.4 400.6L905.2 350.1C935.9 347.6 956.7 370.3 951.4 400.7L886.2 774.4C881.7 800.4 856.6 824.5 830.4 828L159.8 917.2Z"/>
+    <path fill="#25416a" d="M248.5 463.5C253 438.6 277.2 416.5 302.4 414.3L911.2 362.7C938.6 360.4 957 380.6 952.2 407.7L886.5 774.5C881.8 800.4 856.6 824.6 830.4 828.1L167.8 917.2Z"/>
+  </g></g></g>
+</svg>

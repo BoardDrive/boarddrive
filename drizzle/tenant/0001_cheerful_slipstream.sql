@@ -1,0 +1,1 @@
+ALTER TABLE "meeting_feedback" ADD COLUMN "acks" jsonb DEFAULT '[]'::jsonb NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "tenants" ADD COLUMN IF NOT EXISTS "beta_features" jsonb DEFAULT '[]'::jsonb NOT NULL;
