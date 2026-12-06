@@ -160,7 +160,7 @@ BoardDrive's AI tools (file descriptions, item summaries, Minute Maker and the
 rest) call models through Vercel's AI Gateway, which asks each model vendor not
 to keep or train on what it sends. They are **off** until the deployment has a
 way in to the gateway. Pick **one**, in BoardDrive as the platform admin under
-**Platform Admin → Settings → Pro → LLM Provider**:
+**Platform Admin → Settings → AI & Integrations → LLM Provider**:
 
 - **Use this Vercel project's connection** (switch on, Save): no key to
   manage. Usage is billed to the Vercel team that owns the project; new teams

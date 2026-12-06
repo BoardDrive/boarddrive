@@ -553,12 +553,12 @@ export default function AIToolsClient({
               <p className="mt-0.5" style={{ fontSize: "0.8125rem", color: "var(--text-light)" }}>
                 Nothing is sent to an AI provider, and uploads keep their own names. To turn AI on, the
                 person who runs this BoardDrive adds an AI Gateway key, or switches on the Vercel
-                connection, under Platform Settings → Pro → LLM Provider. These switches appear once
+                connection, under Platform Settings → AI &amp; Integrations → LLM Provider. These switches appear once
                 that is done.
               </p>
               {role === "PLATFORM_ADMIN" && (
                 <Link href="/platform/settings/pro" className="mt-2 inline-block" style={{ color: "var(--primary-500)", fontSize: "0.875rem" }}>
-                  Open Platform Settings → Pro
+                  Open Platform Settings → AI &amp; Integrations
                 </Link>
               )}
             </div>
