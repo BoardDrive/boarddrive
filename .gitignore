@@ -10,6 +10,8 @@
 !drizzle/control/meta/*.json
 !drizzle/tenant/meta/*.json
 !vercel.json
+# Which public release a copy runs; read by deployed copies' update check.
+!/release.json
 !components.json
 !knip.json
 # The email Worker/route contract fixture — see services/email-intake/README.md

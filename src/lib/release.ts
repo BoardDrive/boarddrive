@@ -20,7 +20,7 @@ export interface ReleaseInfo {
   repo: string;
 }
 
-export const RELEASE: ReleaseInfo | null = { version: "2026.12.06.1636", repo: "BoardDrive/boarddrive" };
+export const RELEASE: ReleaseInfo | null = { version: "2026.12.06.1653", repo: "BoardDrive/boarddrive" };
 
 /** The workflow file the export ships in every district's copy. */
 export const UPDATE_WORKFLOW_FILE = "update-boarddrive.yml";
@@ -53,6 +53,28 @@ export function compareReleaseVersions(a: string, b: string): number {
  * come from GitHub (or the variables are not exposed); the notice then says
  * where to find it instead.
  */
+/**
+ * GitHub's new-file page in this deployment's repository with the Update
+ * BoardDrive workflow filled in: the Deploy button's copy has no
+ * .github/workflows, so this is how a fresh install gets its updater. Null
+ * when the repository is unknown (see updateWorkflowUrl).
+ */
+export function updaterSetupUrl(
+  env: Record<string, string | undefined>,
+  workflowText: string
+): string | null {
+  if (env.VERCEL_GIT_PROVIDER !== "github") return null;
+  const owner = env.VERCEL_GIT_REPO_OWNER;
+  const slug = env.VERCEL_GIT_REPO_SLUG;
+  if (!owner || !slug || !isReleaseRepo(`${owner}/${slug}`)) return null;
+  const branch = env.VERCEL_GIT_COMMIT_REF || "main";
+  // %20 rather than URLSearchParams' "+": spaces must survive however GitHub
+  // decodes the query.
+  const filename = encodeURIComponent(`.github/workflows/${UPDATE_WORKFLOW_FILE}`);
+  const value = encodeURIComponent(workflowText);
+  return `https://github.com/${owner}/${slug}/new/${encodeURIComponent(branch)}?filename=${filename}&value=${value}`;
+}
+
 export function updateWorkflowUrl(env: Record<string, string | undefined>): string | null {
   if (env.VERCEL_GIT_PROVIDER !== "github") return null;
   const owner = env.VERCEL_GIT_REPO_OWNER;

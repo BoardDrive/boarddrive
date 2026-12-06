@@ -49,16 +49,17 @@ files together.
 
 ## Updating
 
-Your copy is a GitHub repository with an **Update BoardDrive** action in it.
-It runs every Monday, or open **Actions → Update BoardDrive → Run workflow**
-to update now. It replaces your copy's files with the latest release and
-pushes one commit; Vercel redeploys, and database changes apply during that
-build. Superusers see a notice on the dashboard when a newer release is out.
-Each release is tagged; read its notes before you update.
-
-Copies made before the action existed need it added once: copy
+Your copy updates itself with an **Update BoardDrive** GitHub action, which
+you add once after installing: the Deploy button cannot copy workflow files.
+Sign in as a superuser and use **Turn on automatic updates** on the dashboard
+(it opens GitHub with the file filled in; you click Commit), or copy
 [`.github/workflows/update-boarddrive.yml`](.github/workflows/update-boarddrive.yml)
-into the same path in your repository (GitHub: **Add file → Create new file**).
+into the same path in your repository (**Add file → Create new file**).
+
+It then runs every Monday, or open **Actions → Update BoardDrive → Run
+workflow** to update now. It replaces your copy's files with the latest release
+and pushes one commit; Vercel redeploys, and database changes apply during that
+build. Superusers see a notice on the dashboard when a newer release is out.
 
 ## For developers
 

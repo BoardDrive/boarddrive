@@ -25,7 +25,11 @@ describe("releaseStatus", () => {
       latest: "2026.12.20.0800",
       updateAvailable: true,
       updateUrl: "https://github.com/d/bd/actions/workflows/update-boarddrive.yml",
+      setupUrl: expect.stringMatching(/^https:\/\/github\.com\/d\/bd\/new\//),
     });
+    const setup = new URL(s.selfHosted ? s.setupUrl! : "");
+    expect(setup.searchParams.get("filename")).toBe(".github/workflows/update-boarddrive.yml");
+    expect(setup.searchParams.get("value")).toContain("https://github.com/BoardDrive/boarddrive.git main");
   });
 
   it("is up to date when the published version is the same or older", async () => {

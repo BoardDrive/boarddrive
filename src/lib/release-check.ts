@@ -3,8 +3,10 @@ import {
   compareReleaseVersions,
   isReleaseVersion,
   updateWorkflowUrl,
+  updaterSetupUrl,
   type ReleaseInfo,
 } from "@/lib/release";
+import { updaterWorkflow } from "@/lib/updater-workflow";
 
 /**
  * Is a newer public release out than the one this copy runs?
@@ -25,6 +27,8 @@ export type ReleaseStatus =
       updateAvailable: boolean;
       /** The Update BoardDrive workflow in this deployment's own repository. */
       updateUrl: string | null;
+      /** GitHub's new-file page with the updater filled in (fresh installs lack it). */
+      setupUrl: string | null;
     };
 
 const OK_TTL_MS = 6 * 60 * 60 * 1000;
@@ -79,5 +83,6 @@ export async function releaseStatus(opts: {
     latest,
     updateAvailable: latest !== null && compareReleaseVersions(latest, release.version) > 0,
     updateUrl: updateWorkflowUrl(opts.env ?? process.env),
+    setupUrl: updaterSetupUrl(opts.env ?? process.env, updaterWorkflow(release.repo)),
   };
 }

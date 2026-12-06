@@ -203,8 +203,23 @@ sign-in (Step 6). Worth setting one up before you have two superusers.
 
 ## Updating
 
-The Deploy button made a copy of BoardDrive in your GitHub account. That copy
-has an **Update BoardDrive** action that brings it up to the latest release:
+BoardDrive keeps itself up to date with an **Update BoardDrive** action in
+your GitHub copy. The Deploy button can't create that action for you (GitHub
+does not let Vercel add workflow files), so add it once after installing:
+
+1. Sign in to BoardDrive as a superuser. The dashboard shows **Turn on
+   automatic updates**.
+2. Click **Add the updater on GitHub**. GitHub opens with the file already
+   filled in. Click **Commit changes**, then **Commit changes** again in the
+   box that opens.
+3. Back in BoardDrive, click **It's added**.
+
+(Without the button: on GitHub, open your repository → **Add file → Create new
+file**, name it `.github/workflows/update-boarddrive.yml`, paste in
+[the file from BoardDrive's repository](https://github.com/BoardDrive/boarddrive/blob/main/.github/workflows/update-boarddrive.yml),
+and commit.)
+
+From then on:
 
 - It runs on its own every Monday morning.
 - To update now: open your repository on GitHub → **Actions** →
@@ -221,11 +236,6 @@ To stop automatic updates and update only by hand, open the workflow file
 (`.github/workflows/update-boarddrive.yml`) and delete the two `schedule:`
 lines.
 
-**Installed before December 2026?** Your copy has no Update BoardDrive action
-yet. Add it once: on GitHub, open your repository → **Add file → Create new
-file**, name it `.github/workflows/update-boarddrive.yml`, paste in
-[the file from BoardDrive's repository](https://github.com/BoardDrive/boarddrive/blob/main/.github/workflows/update-boarddrive.yml),
-and commit. Then run it as above.
 
 ## Backups
 
