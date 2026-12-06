@@ -1,0 +1,67 @@
+# Keeps this copy of BoardDrive up to date with BoardDrive/boarddrive.
+#
+# Runs every Monday, and whenever you click "Run workflow" on this page
+# (Actions → Update BoardDrive). It replaces this repository's files with the
+# latest release and pushes one commit; Vercel sees the push and redeploys,
+# and the build brings your database up to date.
+#
+# Changes you made to files in this repository are replaced. Settings you
+# made in Vercel (environment variables, domains) are not touched.
+#
+# Files under .github/workflows are left alone: GitHub does not let a workflow
+# change workflow files. If a release changes them, the run says so and you
+# can copy them across by hand.
+name: Update BoardDrive
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-boarddrive
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Never in the public repository itself.
+    if: github.repository != 'BoardDrive/boarddrive'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Fetch the latest release
+        run: git fetch --depth=1 https://github.com/BoardDrive/boarddrive.git main
+
+      - name: Replace this copy's files with it
+        run: |
+          set -euo pipefail
+          # Index and working tree become the release's tree (files it removed
+          # are removed here too)...
+          git read-tree --reset -u FETCH_HEAD
+          # ...except workflow files, which stay as they are in this copy.
+          if ! git diff --quiet HEAD FETCH_HEAD -- .github/workflows; then
+            echo "::warning::This release changes files in .github/workflows. Copy them from https://github.com/BoardDrive/boarddrive/tree/main/.github/workflows by hand."
+          fi
+          rm -rf .github/workflows
+          git checkout HEAD -- .github/workflows
+          git add -A .github/workflows
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet HEAD; then
+            echo "Already up to date."
+            exit 0
+          fi
+          version=$(node -e 'try{process.stdout.write(require("./release.json").version)}catch{process.stdout.write("latest")}')
+          git config user.name "BoardDrive updater"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update BoardDrive to ${version}"
+          git push origin HEAD:${GITHUB_REF_NAME}
+          echo "Updated to ${version}. Vercel will redeploy from this commit." >> "$GITHUB_STEP_SUMMARY"

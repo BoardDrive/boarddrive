@@ -1,5 +1,6 @@
 "use client";
 
+import UpdateAvailableNotice from "@/components/update-available-notice";
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { Plan } from "@/lib/tenant";
 import type { Role } from "@/lib/types";
@@ -1302,6 +1303,7 @@ export default function PlatformTenantsClient({
 
   return (
     <div className="max-w-5xl mx-auto px-4 md:px-6 py-6 md:py-10">
+      <UpdateAvailableNotice className="mb-6" />
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
         <div>
           <h1

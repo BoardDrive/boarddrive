@@ -57,6 +57,7 @@ import type { TourStep } from "@/components/guided-tour";
 import { useRole } from "@/lib/role-context";
 import type { SettingsReviewSummary } from "@/lib/settings-review";
 import SettingsReviewBanner from "@/components/settings-review-banner";
+import UpdateAvailableNotice from "@/components/update-available-notice";
 import { SETTINGS_REVIEW_EXPAND_EVENT } from "@/lib/settings-review";
 import { PublicEmbargoBar, usePublicEmbargo } from "@/components/public-embargo-bar";
 import { useDownload } from "@/lib/use-download";
@@ -1071,6 +1072,8 @@ export default function DashboardClient({
 
       {/* Under the hero when there is one; a new district usually has no
           meetings yet, so otherwise it leads the page. */}
+      <UpdateAvailableNotice className={showUpcomingBanner ? "mt-4" : "mt-6"} />
+
       {settingsReview && (
         <div className={showUpcomingBanner ? "mt-4" : "mt-6"}>
           <SettingsReviewBanner

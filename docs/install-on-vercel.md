@@ -21,7 +21,7 @@ read [Privacy and contracts](#privacy-and-contracts) at the end of this guide.
 
 ## Step 1. Click the button
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fboarddrive%2Fboarddrive&project-name=boarddrive&repository-name=boarddrive&env=AUTH_SECRET%2CTENANT_DB_CRED_KEY%2CPLATFORM_ADMIN_EMAIL%2CPLATFORM_ADMIN_PASSWORD&envDescription=Open+the+link+below%3A+it+makes+the+first+two+values+for+you.+Then+your+email+and+a+setup+password+you+choose.&envLink=https%3A%2F%2Fboarddrive.github.io%2Fboarddrive%2Finstall%2F&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBoardDrive%2Fboarddrive&project-name=boarddrive&repository-name=boarddrive&env=AUTH_SECRET%2CTENANT_DB_CRED_KEY%2CPLATFORM_ADMIN_EMAIL%2CPLATFORM_ADMIN_PASSWORD&envDescription=Open+the+link+below%3A+it+makes+the+first+two+values+for+you.+Then+your+email+and+a+setup+password+you+choose.&envLink=https%3A%2F%2Fboarddrive.github.io%2Fboarddrive%2Finstall%2F&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
 Vercel asks you to:
 
@@ -175,9 +175,29 @@ sign-in (Step 6). Worth setting one up before you have two superusers.
 
 ## Updating
 
-Your copy is a GitHub repository. To take a new version, merge the upstream
-changes into it (GitHub's **Sync fork** if Vercel created it as a fork); Vercel
-deploys it and migrates the database during the build.
+The Deploy button made a copy of BoardDrive in your GitHub account. That copy
+has an **Update BoardDrive** action that brings it up to the latest release:
+
+- It runs on its own every Monday morning.
+- To update now: open your repository on GitHub → **Actions** →
+  **Update BoardDrive** → **Run workflow**. When a newer release is out,
+  superusers also see **A newer version of BoardDrive is available** on the
+  dashboard, with a button that opens that page.
+
+It replaces your copy's files with the release and pushes one commit. Vercel
+deploys it and updates the database during the build, usually within five
+minutes. Your Vercel settings (environment variables, domain) are not touched,
+but changes you made to the code yourself are replaced.
+
+To stop automatic updates and update only by hand, open the workflow file
+(`.github/workflows/update-boarddrive.yml`) and delete the two `schedule:`
+lines.
+
+**Installed before December 2026?** Your copy has no Update BoardDrive action
+yet. Add it once: on GitHub, open your repository → **Add file → Create new
+file**, name it `.github/workflows/update-boarddrive.yml`, paste in
+[the file from BoardDrive's repository](https://github.com/BoardDrive/boarddrive/blob/main/.github/workflows/update-boarddrive.yml),
+and commit. Then run it as above.
 
 ## Backups
 
