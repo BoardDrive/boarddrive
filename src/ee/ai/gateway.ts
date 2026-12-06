@@ -7,6 +7,7 @@
 import OpenAI from "openai";
 import { getPlatformSetting } from "@/lib/settings";
 import { AiDisabledError, isAiEnabled } from "@/lib/ai-settings";
+import { resolveGatewayCredential } from "@/lib/ai-credentials";
 import { buildGatewayReporting, type AiFeature } from "./reporting-tags";
 import { noteAiDispatch } from "./dispatch";
 import { AI_PROVIDER_DEFAULTS } from "./provider-defaults";
@@ -70,9 +71,11 @@ export async function getClient(tenantId?: string | null): Promise<OpenAI> {
   if (!(await isAiEnabled(tenantId))) {
     throw new AiDisabledError();
   }
-  const apiKey = await getPlatformSetting("aiApiKey");
+  const cred = await resolveGatewayCredential();
+  if (!cred) throw new AiDisabledError("AI isn't set up on this deployment");
   return new OpenAI({
-    apiKey: apiKey ?? "",
+    apiKey: cred.token,
+    ...(cred.method === "oidc" ? { defaultHeaders: { "ai-gateway-auth-method": "oidc" } } : {}),
     baseURL: customAiBaseUrl() ?? BASE_URL,
     timeout: DEFAULT_REQUEST_TIMEOUT_MS,
     maxRetries: DEFAULT_MAX_RETRIES,

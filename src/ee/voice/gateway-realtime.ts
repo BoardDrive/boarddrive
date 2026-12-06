@@ -12,6 +12,7 @@
  * realtime support, and realtime is in beta. If the Gateway changes this
  * contract, this file and services/voice-bridge are the two places to update.
  */
+import { gatewayAuthHeaders, resolveGatewayCredential } from "@/lib/ai-credentials";
 import { getPlatformSetting } from "@/lib/settings";
 import { AI_PROVIDER_DEFAULTS } from "@/ee/ai/provider-defaults";
 
@@ -52,12 +53,12 @@ function realtimeSocketUrl(model: string): string {
 
 export async function mintRealtimeCredential(model: string): Promise<RealtimeCredential> {
   // Same key every other model call uses (see getClient in openai-compat.ts).
-  const apiKey = await getPlatformSetting("aiApiKey");
-  if (!apiKey) throw new Error("AI Gateway key is not configured");
+  const cred = await resolveGatewayCredential();
+  if (!cred) throw new Error("AI Gateway key is not configured");
 
   const res = await fetch(`${GATEWAY_ORIGIN}/v1/realtime/client-secrets`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    headers: { ...gatewayAuthHeaders(cred), "Content-Type": "application/json" },
     body: JSON.stringify({
       model,
       expiresIn: CLIENT_SECRET_TTL_SECONDS,

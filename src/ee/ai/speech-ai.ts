@@ -1,5 +1,5 @@
 /** Text-to-speech through the gateway speech endpoint (podcast audio). */
-import { getPlatformSetting } from "@/lib/settings";
+import { gatewayAuthHeaders, resolveGatewayCredential } from "@/lib/ai-credentials";
 import { AiDisabledError, isAiEnabled } from "@/lib/ai-settings";
 import { gatewayOptions } from "./gateway";
 
@@ -36,14 +36,14 @@ export async function synthesizeSpeechViaGateway(args: {
   feature?: "podcast-audio" | "transcript-speech";
 }): Promise<Buffer> {
   if (!(await isAiEnabled(args.tenantId))) throw new AiDisabledError();
-  const apiKey = await getPlatformSetting("aiApiKey");
-  if (!apiKey) throw new Error("AI gateway API key is not configured");
+  const cred = await resolveGatewayCredential();
+  if (!cred) throw new Error("AI gateway API key is not configured");
   const options = await gatewayOptions(args.feature ?? "podcast-audio", args.model);
 
   const res = await fetch(SPEECH_MODEL_URL, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      ...gatewayAuthHeaders(cred),
       "Content-Type": "application/json",
       "ai-model-id": args.model,
     },

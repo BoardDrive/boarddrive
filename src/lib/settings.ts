@@ -116,6 +116,9 @@ const ENV_FALLBACKS: Record<string, string> = {
   aiModelLite: "AI_MODEL_LITE",
   aiModelDecision: "AI_MODEL_DECISION",
   aiGatewayApiKey: "AI_GATEWAY_API_KEY",
+  // "true": call the AI Gateway with this Vercel deployment's own OIDC token
+  // when no key is set (src/lib/ai-credentials.ts).
+  aiGatewayUseOidc: "AI_GATEWAY_USE_OIDC",
   // Phone briefings (src/ee/voice).
   aiModelVoice: "AI_MODEL_VOICE",
   aiModelTts: "AI_MODEL_TTS",

@@ -8,6 +8,7 @@
  */
 import { getTenantSetting } from "@/lib/settings";
 import { getTenantId } from "@/lib/tenant";
+import { aiCredentialsAvailable } from "@/lib/ai-credentials";
 
 /**
  * Thrown when a model call is attempted while AI is switched off for the
@@ -47,6 +48,9 @@ export async function isAiEnabled(tenantId?: string | null): Promise<boolean> {
   }
   // No tenant context at all (platform-level call): don't block. The per-route
   // auth and plan checks still apply.
+  // Nothing to call with (no key, and not on Vercel where the deployment's own
+  // token works): AI is off whatever the district chose.
+  if (!(await aiCredentialsAvailable())) return false;
   if (!tid) return true;
   const raw = await getTenantSetting(AI_ENABLED_KEY, tid);
   return raw !== "false";

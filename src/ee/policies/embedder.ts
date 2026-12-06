@@ -26,11 +26,11 @@
  * stored chunks, "RETRIEVAL_QUERY" for searches — the asymmetry is what makes
  * a short question match a long provision.
  *
- * The API key is the same `aiApiKey` platform setting every other model call
- * uses — there is no separate Google/Cohere credential to configure.
+ * The credential is the same one every other model call uses
+ * (`resolveGatewayCredential`) — there is no separate Google/Cohere credential to configure.
  */
 import { embed, embedMany, rerank as gatewayRerank, createGateway } from "ai";
-import { getPlatformSetting } from "@/lib/settings";
+import { resolveGatewayCredential } from "@/lib/ai-credentials";
 import { buildGatewayReporting, type AiFeature } from "../ai/reporting-tags";
 
 const EMBED_MODEL = "google/gemini-embedding-001";
@@ -41,18 +41,17 @@ export const EMBEDDING_DIMENSIONS = 1024;
 
 /** True when a gateway key is configured — lets callers 503 with a clear message. */
 export async function policySearchConfigured(): Promise<boolean> {
-  const key = await getPlatformSetting("aiApiKey");
-  return !!key && key.trim().length > 0;
+  return (await resolveGatewayCredential()) !== null;
 }
 
 async function getGateway() {
-  const apiKey = await getPlatformSetting("aiApiKey");
-  if (!apiKey) {
+  const cred = await resolveGatewayCredential();
+  if (!cred) {
     throw new Error(
       "AI Gateway key is not configured — set it in Platform Settings → AI & Integrations → LLM Provider (aiApiKey / AI_API_KEY)."
     );
   }
-  return createGateway({ apiKey });
+  return createGateway({ apiKey: cred.token, headers: { "ai-gateway-auth-method": cred.method } });
 }
 
 /**

@@ -10,6 +10,12 @@ let plan = "FREE";
 let releasedMeetingId: string | null = "released";
 
 // Every toggle on, master AI switch on: what is under test is the plan lock.
+// No gateway credential lookup here: these tests are about the district's
+// switches. src/lib/ai-credentials.test.ts covers "no credential → AI off".
+vi.mock("@/lib/ai-credentials", () => ({
+  aiCredentialsAvailable: async () => true,
+}));
+
 vi.mock("@/lib/settings", () => ({
   getTenantSetting: vi.fn(async () => "true"),
   getTenantSettings: vi.fn(async (keys: string[]) => Object.fromEntries(keys.map((k) => [k, "true"]))),

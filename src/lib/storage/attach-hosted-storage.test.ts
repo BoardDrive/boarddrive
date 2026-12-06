@@ -51,7 +51,8 @@ vi.mock("./tenant-storage-config", () => ({
 const evictTenantStore = vi.fn();
 vi.mock("./tenant-store", () => ({ evictTenantStore }));
 
-const { attachHostedStorage, hostedStorageStatus } = await import("./attach-hosted-storage");
+const { attachHostedStorage, autoAttachIntegrationStorage, hostedStorageStatus, resetAutoAttachState } =
+  await import("./attach-hosted-storage");
 
 const CONFIG = { endpoint: "https://s3", region: "r", bucket: "files", accessKeyId: "a", secretAccessKey: "s" };
 
@@ -60,6 +61,7 @@ beforeEach(() => {
   has = false;
   integrationEnv = null;
   vi.clearAllMocks();
+  resetAutoAttachState();
   for (const k of Object.keys(platformSettings)) delete platformSettings[k];
   delete process.env.NEON_API_KEY;
   // Explicit, so these tests read the same in the self-hosted release.
@@ -175,5 +177,41 @@ describe("attachHostedStorage", () => {
     expect(await attachHostedStorage("t1")).toEqual({ ok: true });
     expect(provisionTenantStorage).not.toHaveBeenCalled();
     expect(setHostedStorage).toHaveBeenCalledWith("t1", CONFIG);
+  });
+});
+
+describe("autoAttachIntegrationStorage", () => {
+  it("sets up the integration's storage with no click on a district's own copy", async () => {
+    process.env.NEON_SINGLE_PROJECT = "true";
+    integrationEnv = { endpoint: "e" };
+    provisionStorageFromIntegrationEnv.mockResolvedValueOnce(CONFIG);
+    expect(await autoAttachIntegrationStorage("t1")).toBe(true);
+    expect(setHostedStorage).toHaveBeenCalledWith("t1", CONFIG);
+  });
+
+  it("does nothing on the hosted service or without the credential", async () => {
+    integrationEnv = { endpoint: "e" };
+    expect(await autoAttachIntegrationStorage("t1")).toBe(false);
+    process.env.NEON_SINGLE_PROJECT = "true";
+    integrationEnv = null;
+    expect(await autoAttachIntegrationStorage("t1")).toBe(false);
+    expect(provisionStorageFromIntegrationEnv).not.toHaveBeenCalled();
+  });
+
+  it("runs once for concurrent callers and backs off after a failure", async () => {
+    process.env.NEON_SINGLE_PROJECT = "true";
+    integrationEnv = { endpoint: "e" };
+    provisionStorageFromIntegrationEnv.mockResolvedValue(null);
+    const [a, b] = await Promise.all([
+      autoAttachIntegrationStorage("t1", 0),
+      autoAttachIntegrationStorage("t1", 0),
+    ]);
+    expect([a, b]).toEqual([false, false]);
+    expect(provisionStorageFromIntegrationEnv).toHaveBeenCalledTimes(1);
+    expect(await autoAttachIntegrationStorage("t1", 60_000)).toBe(false);
+    expect(provisionStorageFromIntegrationEnv).toHaveBeenCalledTimes(1);
+    await autoAttachIntegrationStorage("t1", 11 * 60_000);
+    expect(provisionStorageFromIntegrationEnv).toHaveBeenCalledTimes(2);
+    provisionStorageFromIntegrationEnv.mockReset();
   });
 });

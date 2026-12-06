@@ -70,11 +70,12 @@ You will find an example meeting on the dashboard to look around with.
 ## Step 4. Check file uploads
 
 Uploads are stored in your Neon project's file storage. Neon's Vercel
-integration gives BoardDrive a storage key when you add the database, so this
-is usually already done: open **Settings → Files** in BoardDrive and check that
-it says where new files go.
+integration gives BoardDrive a storage key when you add the database, and
+BoardDrive sets the storage up on its own the first time someone opens an
+agenda or Settings. Nothing to do: open **Settings → Files** and check that it
+says where new files go.
 
-If it says **File uploads aren't set up yet**:
+If it says **File uploads aren't set up yet** instead:
 
 - With a **Set up file storage** button, click it.
 - With a box for a Neon API key: in Vercel open **Storage → your Neon database
@@ -152,6 +153,24 @@ that address before you start, so the address it shows is the one people use.
 
 Once Google sign-in or email works, you can switch passwords off by adding
 `PASSWORD_LOGIN_ENABLED=false` in Vercel and redeploying.
+
+## Turning on AI (optional, any time)
+
+BoardDrive's AI tools (file descriptions, item summaries, Minute Maker and the
+rest) call models through Vercel's AI Gateway, which asks each model vendor not
+to keep or train on what it sends. They are **off** until you choose one of
+these in Vercel (**Settings → Environment Variables**, then **Redeploy**):
+
+- `AI_GATEWAY_USE_OIDC` = `true`: use your Vercel account's AI Gateway with no
+  key to manage. Usage is billed to the Vercel team that owns the project; new
+  teams get a small free monthly credit, and AI stops when it runs out until you
+  add credit under **AI Gateway** in Vercel.
+- `AI_GATEWAY_API_KEY` = a key from **AI Gateway → API Keys** in Vercel, if you
+  would rather use a key (for example one from another Vercel team).
+
+Decide this as part of the privacy review below: once AI is on, uploaded files
+are read to describe and name them unless you change that in **Settings → AI
+Tools**.
 
 ## Adding people
 
@@ -250,8 +269,9 @@ one, and use the current versions):
 - Neon's restore window is days, not years. It is a backup, not your records
   archive: keep approved minutes and other records under your retention
   schedule, for example by keeping the published PDFs.
-- The AI tools cannot run until you add an AI Gateway key. Once you do, check
-  **Settings → AI Tools**: some, such as file descriptions, are on by default.
+- The AI tools are off until you turn them on (see **Turning on AI** below).
+  Once you do, check **Settings → AI Tools**: some, such as file descriptions,
+  are on by default.
   Personal information is redacted before anything is sent, and most tools
   leave closed-session content out; a few superuser-only review tools can
   include it. Decide which to use as part of this review.

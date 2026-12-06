@@ -21,6 +21,7 @@ import { NextResponse } from "next/server";
 import { getTenantSetting, getTenantSettings } from "@/lib/settings";
 import { getTenantById, getTenantContext, type Plan } from "@/lib/tenant";
 import { AI_ENABLED_KEY, isAiEnabled } from "@/lib/ai-settings";
+import { aiCredentialsAvailable } from "@/lib/ai-credentials";
 import { getFreeReleasedMeeting, getFreeReleasedMeetingId } from "@/lib/plan-limits";
 import { getTenantDb } from "@/lib/db/tenant-db";
 import { upgradePath } from "@/lib/billing/upgrade-path";
@@ -253,15 +254,17 @@ export async function resolveFeatureStates(
   // `null` means the read itself failed, which is NOT the same as a tenant
   // with no rows — it has to land exactly where the old per-key catches did:
   // every toggle on its registry default, and the AI switch off.
-  const [raw, grants] = await Promise.all([
+  const [raw, grants, aiCredentials] = await Promise.all([
     getTenantSettings([...FEATURE_NAMES, AI_ENABLED_KEY], tenantId).catch(() => null),
     BETA_FEATURE_NAMES.length > 0 ? readBetaGrants(tenantId) : Promise.resolve(null),
+    aiCredentialsAvailable(),
   ]);
 
   // Mirrors isAiEnabled()'s rule (absent, or anything but "false", means on),
   // read out of the batch above rather than as its own query. A failed batch
   // resolves it off, matching the `.catch(() => false)` this replaced.
-  const aiOn = raw ? raw[AI_ENABLED_KEY] !== "false" : false;
+  // isAiEnabled() also reads AI as off with no credential to call with.
+  const aiOn = aiCredentials && (raw ? raw[AI_ENABLED_KEY] !== "false" : false);
 
   // FREE's trial, answered once for the whole batch: only with a meeting
   // named, and only if that meeting holds the district's release.

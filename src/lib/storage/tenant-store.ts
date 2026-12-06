@@ -78,7 +78,11 @@ export async function storeForRef(
 /** Whether this district can store hosted files at all. */
 export async function tenantHostedStorageAvailable(tenantId: string): Promise<boolean> {
   if (!tenantId) return false;
-  return hasHostedStorage(tenantId);
+  if (await hasHostedStorage(tenantId)) return true;
+  // A district's own copy sets up the Neon integration's storage on first
+  // need (no-op elsewhere). Imported lazily: that module imports this one.
+  const { autoAttachIntegrationStorage } = await import("./attach-hosted-storage");
+  return autoAttachIntegrationStorage(tenantId);
 }
 
 /** Drop a district's cached client (after deleting the district or its storage). */

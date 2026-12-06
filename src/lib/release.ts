@@ -20,7 +20,7 @@ export interface ReleaseInfo {
   repo: string;
 }
 
-export const RELEASE: ReleaseInfo | null = { version: "2026.12.06.1500", repo: "BoardDrive/boarddrive" };
+export const RELEASE: ReleaseInfo | null = { version: "2026.12.06.1520", repo: "BoardDrive/boarddrive" };
 
 /** The workflow file the export ships in every district's copy. */
 export const UPDATE_WORKFLOW_FILE = "update-boarddrive.yml";

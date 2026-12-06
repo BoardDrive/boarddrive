@@ -1,5 +1,5 @@
 /** Interactive assistants: help answers and ranking, document questions, the command bar, meeting matching, voice page checks, policy answers, email intake. */
-import { getPlatformSetting } from "@/lib/settings";
+import { gatewayAuthHeaders, resolveGatewayCredential } from "@/lib/ai-credentials";
 import { isAiEnabled } from "@/lib/ai-settings";
 import { getPrompt } from "./prompts";
 import { buildHelpMessages, parseHelpStreamAnswer, splitHelpStream } from "./help-shared";
@@ -138,7 +138,7 @@ export async function warmHelpAnswer(): Promise<void> {
     getModels(),
     getPrompt("help_assistant"),
     getDecisionModel(),
-    getPlatformSetting("aiApiKey"),
+    resolveGatewayCredential(),
   ]);
 }
 
@@ -172,8 +172,8 @@ export async function rankHelpTopics(ctx: HelpRankContext): Promise<HelpRanking 
   try {
     const model = await getDecisionModel();
     if (!(await isAiEnabled())) return null;
-    const apiKey = await getPlatformSetting("aiApiKey");
-    if (!apiKey) return null;
+    const cred = await resolveGatewayCredential();
+    if (!cred) return null;
 
     const body = {
       model,
@@ -184,7 +184,7 @@ export async function rankHelpTopics(ctx: HelpRankContext): Promise<HelpRanking 
     const startMs = Date.now();
     const res = await fetch(TYPESAFE_SYSTEMONE_URL, {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { ...gatewayAuthHeaders(cred), "Content-Type": "application/json" },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(HELP_RANK_TIMEOUT_MS),
     });
@@ -234,11 +234,11 @@ export async function checkDocumentPages(
   if (ctx.pages.length === 0) return null;
   try {
     if (!(await isAiEnabled())) return null;
-    const [model, apiKey] = await Promise.all([
+    const [model, cred] = await Promise.all([
       getDecisionModel(),
-      getPlatformSetting("aiApiKey"),
+      resolveGatewayCredential(),
     ]);
-    if (!apiKey) return null;
+    if (!cred) return null;
     const options = await gatewayOptions(feature, model);
 
     const startMs = Date.now();
@@ -247,7 +247,7 @@ export async function checkDocumentPages(
         try {
           const res = await fetch(TYPESAFE_SYSTEMONE_URL, {
             method: "POST",
-            headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+            headers: { ...gatewayAuthHeaders(cred), "Content-Type": "application/json" },
             body: JSON.stringify({
               model,
               ...buildPageCheckRequest({ ...ctx, pages }),
@@ -355,16 +355,16 @@ export async function checkAttachmentPrivacy(ctx: {
 }): Promise<PrivacyDecision | null> {
   try {
     if (!(await isAiEnabled(ctx.tenantId))) return null;
-    const [model, apiKey] = await Promise.all([
+    const [model, cred] = await Promise.all([
       getDecisionModel(),
-      getPlatformSetting("aiApiKey"),
+      resolveGatewayCredential(),
     ]);
-    if (!apiKey) return null;
+    if (!cred) return null;
 
     const startMs = Date.now();
     const res = await fetch(TYPESAFE_SYSTEMONE_URL, {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { ...gatewayAuthHeaders(cred), "Content-Type": "application/json" },
       body: JSON.stringify({
         model,
         ...buildPrivacyDecisionRequest({ fileName: ctx.fileName, document: ctx.document }),
@@ -409,16 +409,16 @@ export async function scoreSimilarMeetings(
   if (candidates.length === 0) return null;
   try {
     if (!(await isAiEnabled())) return null;
-    const [model, apiKey] = await Promise.all([
+    const [model, cred] = await Promise.all([
       getDecisionModel(),
-      getPlatformSetting("aiApiKey"),
+      resolveGatewayCredential(),
     ]);
-    if (!apiKey) return null;
+    if (!cred) return null;
 
     const startMs = Date.now();
     const res = await fetch(TYPESAFE_SYSTEMONE_URL, {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { ...gatewayAuthHeaders(cred), "Content-Type": "application/json" },
       body: JSON.stringify({
         model,
         ...buildMeetingMatchRequest(current, candidates),

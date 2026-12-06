@@ -21,6 +21,12 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 const reads: string[][] = [];
 let settingsValue: Record<string, string | null> | Error = {};
 
+// No gateway credential lookup here: these tests are about the district's
+// switches. src/lib/ai-credentials.test.ts covers "no credential → AI off".
+vi.mock("@/lib/ai-credentials", () => ({
+  aiCredentialsAvailable: async () => true,
+}));
+
 vi.mock("@/lib/settings", () => ({
   getTenantSettings: vi.fn(async (keys: string[]) => {
     reads.push(keys);

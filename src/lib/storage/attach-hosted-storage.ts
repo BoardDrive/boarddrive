@@ -169,3 +169,58 @@ export async function attachHostedStorage(
   evictTenantStore(tenantId);
   return { ok: true };
 }
+
+/**
+ * Attach the Neon integration's storage on first need, with no button.
+ *
+ * On a district's own copy (single-project mode) Neon's Vercel integration
+ * syncs an object-storage credential onto the project. When it is there and
+ * the district has no storage yet, the first request that asks whether uploads
+ * are possible (`tenantHostedStorageAvailable`) sets it up, exactly as the
+ * Settings → Files button would. Nothing to do on the hosted service, and
+ * nothing when the credential is incomplete — the button and its messages are
+ * still there for that.
+ *
+ * One attempt in flight per district per instance; a failure waits
+ * `AUTO_ATTACH_RETRY_MS` before the next try, so a broken credential does not
+ * cost every page load an S3 round trip.
+ */
+const AUTO_ATTACH_RETRY_MS = 10 * 60 * 1000;
+const autoAttachInFlight = new Map<string, Promise<boolean>>();
+const autoAttachFailedAt = new Map<string, number>();
+
+export function resetAutoAttachState(): void {
+  autoAttachInFlight.clear();
+  autoAttachFailedAt.clear();
+}
+
+export async function autoAttachIntegrationStorage(tenantId: string, now = Date.now()): Promise<boolean> {
+  if (!singleNeonProjectMode() || !integrationStorageEnv()) return false;
+  const failedAt = autoAttachFailedAt.get(tenantId);
+  if (failedAt !== undefined && now - failedAt < AUTO_ATTACH_RETRY_MS) return false;
+  const running = autoAttachInFlight.get(tenantId);
+  if (running) return running;
+
+  const attempt = (async () => {
+    try {
+      const result = await attachHostedStorage(tenantId);
+      // 409: another instance got there first — storage exists either way.
+      if (result.ok || result.status === 409) {
+        autoAttachFailedAt.delete(tenantId);
+        console.log(`[storage] attached the Neon integration's storage to district ${tenantId}`);
+        return true;
+      }
+      autoAttachFailedAt.set(tenantId, now);
+      console.error(`[storage] automatic setup failed for district ${tenantId}: ${result.error}`);
+      return false;
+    } catch (err) {
+      autoAttachFailedAt.set(tenantId, now);
+      console.error(`[storage] automatic setup failed for district ${tenantId}:`, err);
+      return false;
+    } finally {
+      autoAttachInFlight.delete(tenantId);
+    }
+  })();
+  autoAttachInFlight.set(tenantId, attempt);
+  return attempt;
+}
